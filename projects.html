@@ -43,18 +43,18 @@
 
   <article class="project" id="ml" aria-labelledby="p-ml">
     <h3 id="p-ml">Model selection on the MONK benchmarks and the ML-CUP regression task</h3>
-    <ul class="labels"><li><span class="label team">Team of two, with Thi Hien Do</span></li><li><span class="label">Machine Learning course · 2025/2026</span></li></ul>
+    <ul class="labels"><li><span class="label team">Team of two</span></li><li><span class="label">Machine Learning course · 2025/2026</span></li></ul>
     <p><strong>Problem.</strong> Compare model families and neural-network libraries under one validation scheme, on three MONK classification benchmarks and on the course's ML-CUP 2025 regression task with a blind test set.</p>
     <p><strong>Methods.</strong> For MONK, one-hot encoded inputs and stratified 3-fold cross-validated grid search over SVMs, k-nearest neighbours (k-NN), random forests and neural networks (scikit-learn and Keras). For ML-CUP, an 80/20 split with an internal test set, principal component analysis, and 5-fold cross-validated grid search over k-NN, support vector regression, random forests, XGBoost and neural networks (scikit-learn, Keras and PyTorch, with SGD or Adam, L2 regularisation and early stopping).</p>
     <p><strong>Outcome.</strong> The team chose k-NN as the final ML-CUP model on internal-test error and runtime, retrained it on all training data and submitted predictions for the blind test set. Because the internal test set informed the choice, its error is not an unbiased estimate.</p>
     <div class="figure-grid">
       <figure>
-        <a class="zoom" href="assets/img/ml-cup-learning-curve.webp"><img src="assets/img/ml-cup-learning-curve.webp" width="989" height="490" loading="lazy" alt="Learning curve of mean training and validation error (MEE) over 500 epochs for the Keras neural network trained with Adam on ML-CUP; training error falls to about 12.6 while validation error levels off at about 17.5."><span class="visually-hidden"> (open full-size image)</span></a>
-        <figcaption>Cross-validated learning curve of the best Keras (Adam) network on ML-CUP. The final selected model was k-NN.</figcaption>
+        <a class="zoom" href="assets/img/ml-cup-learning-curve.webp"><img src="assets/img/ml-cup-learning-curve.webp" width="989" height="490" loading="lazy" alt="Learning curve of training and validation mean Euclidean error (MEE) over 500 epochs for the Keras neural network trained with Adam on ML-CUP; training error falls to about 12.6 while validation error levels off at about 17.5."><span class="visually-hidden"> (open full-size image)</span></a>
+        <figcaption>Cross-validated learning curve of the best Keras (Adam) network on ML-CUP, measured as mean Euclidean error (MEE), the course's error metric. The final selected model was k-NN.</figcaption>
       </figure>
       <figure>
         <a class="zoom" href="assets/img/ml-monk-roc.webp"><img src="assets/img/ml-monk-roc.webp" width="1156" height="411" loading="lazy" alt="Three ROC panels for MONK-1, one each for k-NN, SVM and random forest; the legends report AUC 0.913 for k-NN, 1.000 for SVM and 0.997 for random forest."><span class="visually-hidden"> (open full-size image)</span></a>
-        <figcaption>ROC curves of the tuned k-NN, SVM and random forest on MONK-1, with AUC values as reported in the team report.</figcaption>
+        <figcaption>ROC (receiver operating characteristic) curves of the tuned k-NN, SVM and random forest on MONK-1, with the area under each curve (AUC) as reported in the team report.</figcaption>
       </figure>
     </div>
     <p><a href="https://github.com/Truong-Manh-Nguyen/Machine-Learning-project" rel="noopener">Repository<span class="visually-hidden"> for the machine-learning project</span></a></p>
@@ -64,7 +64,7 @@
     <h3 id="p-dm2">Imbalanced learning, explainability and time series on film data</h3>
     <ul class="labels"><li><span class="label team">Team project</span></li><li><span class="label">Data Mining II · 2025</span></li></ul>
     <p><strong>Problem.</strong> An end-to-end analysis of IMDb film records and box-office revenue curves, covering the advanced part of the data-mining curriculum.</p>
-    <p><strong>Methods.</strong> Outliers flagged by majority vote over six detectors (LOF, LODA, Isolation Forest, HBOS, CBLOF, ABOD). Under-sampling, over-sampling (SMOTE, ADASYN) and class weighting compared for an imbalanced rating target. SVMs, neural networks, ensembles and XGBoost trained for classification and regression and explained with SHAP. Revenue curves clustered with K-means (Euclidean distance and dynamic time warping) and DBSCAN, searched for recurring patterns with the matrix profile, and classified with Rocket, shapelets and k-NN.</p>
+    <p><strong>Methods.</strong> Outliers flagged by majority vote over six detectors (LOF, LODA, Isolation Forest, HBOS, CBLOF, ABOD). Under-sampling, over-sampling (SMOTE, ADASYN) and class weighting compared for an imbalanced rating target. SVMs, neural networks, ensembles and XGBoost trained for classification and regression and explained with SHAP (Shapley additive explanations). Revenue curves clustered with K-means (Euclidean distance and dynamic time warping) and DBSCAN, searched for recurring patterns with the matrix profile, and classified with Rocket, shapelets and k-NN.</p>
     <p><strong>Outcome.</strong> The figures below summarise two of the analyses; their values are as recorded in the team's notebooks.</p>
     <div class="figure-grid">
       <figure>
@@ -73,7 +73,7 @@
       </figure>
       <figure>
         <a class="zoom" href="assets/img/dm2-undersampling-roc.webp"><img src="assets/img/dm2-undersampling-roc.webp" width="390" height="392" loading="lazy" alt="Test-set ROC curves comparing a no-resampling baseline with decision trees tuned after five under-sampling methods (random under-sampling, condensed nearest neighbour, edited nearest neighbour, Tomek links, cluster centroids); AUC values in the legend range from 0.69 to 0.78."><span class="visually-hidden"> (open full-size image)</span></a>
-        <figcaption>ROC curves for five under-sampling strategies against a no-resampling baseline, with AUC values as recorded in the team notebook.</figcaption>
+        <figcaption>ROC curves for decision trees tuned after five under-sampling strategies, against a no-resampling baseline, with AUC values as recorded in the team notebook. The notebook does not record which model the baseline used.</figcaption>
       </figure>
     </div>
     <p><a href="https://github.com/Truong-Manh-Nguyen/Data-Mining-Advanced-Topics-and-Applications" rel="noopener">Repository<span class="visually-hidden"> for Data Mining II</span></a></p>
@@ -104,7 +104,7 @@
     <h3 id="p-sci">Topic modelling of research on drone technologies for a market-entry study</h3>
     <ul class="labels"><li><span class="label team">Team of four</span></li><li><span class="label">Strategic and Competitive Intelligence · 2025</span></li></ul>
     <p><strong>Problem.</strong> A market-intelligence study of drone light shows in Italy: which technology topics and intelligence questions matter for a company entering the market?</p>
-    <p><strong>My contribution.</strong> I adapted and ran the course-provided BERTopic notebook on Scopus records of scientific publications about drone technologies. I used all-MiniLM-L6-v2 sentence embeddings, fixed the UMAP random seed so that the topics could be reproduced, compared raw with lemmatised text, and used maximal marginal relevance to select topic keywords.</p>
+    <p><strong>My contribution.</strong> I adapted and ran the course-provided BERTopic notebook on Scopus records of scientific publications about drone technologies. I used all-MiniLM-L6-v2 sentence embeddings, fixed the UMAP random seed to make the topic results more reproducible, compared raw with lemmatised text, and used maximal marginal relevance to select topic keywords.</p>
     <p><strong>Team methods.</strong> Porter's Five Forces, SWOT and VUCA analyses; a dictionary-based keyword analysis of abstracts; and an interactive R Shiny dashboard with a network of technology keywords that appear in the same publications. Candidate intelligence questions were drafted with ChatGPT under a team-defined rule set, and the team chose the final questions.</p>
     <p><strong>Outcome.</strong> Course grade 30/30 cum laude.</p>
     <div class="figure-grid">
@@ -122,7 +122,7 @@
 
   <article class="project" id="dss" aria-labelledby="p-dss">
     <h3 id="p-dss">A decision-support system for a music-streaming business</h3>
-    <ul class="labels"><li><span class="label team">Team of two, with Thi Hien Do</span></li><li><span class="label">Laboratory of Data Science / Decision Support Systems · 2025/2026</span></li></ul>
+    <ul class="labels"><li><span class="label team">Team of two</span></li><li><span class="label">Laboratory of Data Science / Decision Support Systems · 2025/2026</span></li></ul>
     <p><strong>Problem.</strong> The course brief was to simulate a decision-support system for a music-streaming company, starting from two raw files (track metadata with lyrics, and artist profiles). In the simulated case, a streaming platform and a record label use the analyses to plan release timing, promotion and content.</p>
     <p><strong>Methods.</strong> Artist records completed from public sources with geocoding (OpenStreetMap Nominatim) and regular expressions; tracks profiled with K-means on eight acoustic features and topic modelling of lyrics. A snowflake-style data warehouse with a song-level fact table and a bridge table for songs with several artists, loaded by a batched Python loader. SSIS data flows for the set queries and two team-proposed ones; an SSAS cube with MDX queries; Power BI dashboards.</p>
     <p><strong>Outcome and limits.</strong> A working pipeline from raw files to dashboards. This was a simulated case: the analyses describe associations in a course dataset, and no benefit to an organisation was measured.</p>

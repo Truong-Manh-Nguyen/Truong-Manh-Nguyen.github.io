@@ -100,7 +100,7 @@ li { margin-bottom: 0.35rem; }
 .card-kicker { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.3rem; }
 
 /* Research experience list */
-.entries { list-style: none; padding: 0; margin: 0 0 1rem; }
+.entries { list-style: none; padding: 0; margin: 0 0 1rem; max-width: var(--measure); }
 .entries > li { border-top: 1px solid var(--rule); padding: 1rem 0; margin: 0; }
 .entries > li:first-child { border-top: 0; }
 .entries h3 { margin: 0 0 0.25rem; }
@@ -188,10 +188,12 @@ footer ul { list-style: none; padding: 0; margin: 0; display: flex; gap: 1rem; f
   section + section { margin-top: 1.75rem; }
 }
 
+@page { size: A4; margin: 14mm 15mm; }
+
 @media print {
   :root { --bg: #fff; --surface: #fff; --text: #000; --muted: #333; --border: #999; --rule: #ccc; --accent: #1f4e79; --accent-soft: #fff;
           --label-bg: #fff; --label-text: #000; --progress-bg: #fff; --progress-text: #000; --team-bg: #fff; --team-text: #000; --done-bg: #fff; --done-text: #000; --note-bg: #fff; }
-  body { font-size: 10.5pt; line-height: 1.45; }
+  body { font-size: 10pt; line-height: 1.4; }
   .site-header, .skip-link, footer, .no-print { display: none; }
   main { max-width: none; padding: 0; }
   .label { border: 1px solid #000; }

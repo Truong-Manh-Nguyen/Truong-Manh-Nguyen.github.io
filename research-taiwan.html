@@ -69,7 +69,7 @@
   <div class="table-wrap">
     <table>
       <caption>Figures as stated in the internship report</caption>
-      <thead><tr><th scope="col">Task</th><th scope="col">Detector (RF-DETR)</th><th scope="col">Events detected in test videos</th><th scope="col">Earlier pipeline in the project</th></tr></thead>
+      <thead><tr><th scope="col">Task</th><th scope="col">Detector (RF-DETR)</th><th scope="col">Test videos with a successful detection, as stated in the report</th><th scope="col">Earlier pipeline in the project (reported "accuracy", undefined; not comparable)</th></tr></thead>
       <tbody>
         <tr><th scope="row">Littering</th><td>Test mAP@50 0.675</td><td>32 of 36 (88.9 %)</td><td>YOLO with sliced inference (SAHI): 46.7 %</td></tr>
         <tr><th scope="row">Cigarettes</th><td>Best validation mAP@50 0.40 (large model)</td><td>7 of 9 (77.8 %)</td><td>TrackNetV3: about 21 %</td></tr>
@@ -77,7 +77,7 @@
     </table>
   </div>
   <div class="note">
-    <p><strong>How to read these figures.</strong> They are the values stated in my report and have not been re-evaluated independently. The report does not define a successful event detection formally, and a saved notebook evaluation of the littering test images gives mAP@50 0.75 rather than 0.675. The cigarette figure is a validation score. The earlier pipelines were built by previous interns with different methods and training data, and the report gives their results as an "accuracy" without defining it, so the comparison is indicative, not like-for-like.</p>
+    <p><strong>How to read these figures.</strong> They are the values stated in my report and have not been re-evaluated independently. The report does not define a successful event detection formally, and a saved notebook evaluation of the littering test images gives mAP@50 0.75 rather than 0.675. The cigarette figure is a validation score, and the saved training curve rises above the 0.40 stated in the report. Each test video is counted as one unit. The earlier pipelines were built by previous interns with different methods and training data, and the report gives their results as an "accuracy" without defining it, so the comparison is indicative, not like-for-like.</p>
   </div>
 </section>
 

@@ -54,7 +54,7 @@
   <h2 id="motivation">Question and motivation</h2>
   <p>A credit model usually sees several kinds of information at once: what the applicant reports, what a credit bureau records, the grades and risk estimates the lending platform stores, and, for returning customers, their history on the platform. These sources overlap. A model can lean heavily on one of them even though the others carry much of the same signal.</p>
   <p>The thesis is a retrospective benchmark on stored loan records. It measures how much each kind of stored information adds to prediction; it does not establish what a lender knew when each loan was approved.</p>
-  <p>My thesis asks how much each source adds once the others are in the model, and how the answer depends on the way it is measured. One way is to perturb a source in a fitted model and see how much its predictions suffer (reliance). The other is to remove the source, retrain and retune the model, and measure what is lost on held-out data (the refit contrast). The first describes how a particular model uses the information; the second is closer to asking whether the information is needed at all.</p>
+  <p>My thesis asks how much each source adds once the others are in the model, and how the answer depends on the way it is measured. One way is to perturb a source in a fitted model and see how much its predictions suffer (reliance). The other is to remove the source, retrain and retune the model, and measure what is lost on held-out data (the refit contrast). The first describes how a particular model uses the information; the second measures how much predictive performance is lost when the information is removed and the model is retuned under the same search budget.</p>
 </section>
 
 <section aria-labelledby="contribution">
@@ -88,7 +88,7 @@
     <li><strong>Separation of development and testing.</strong> All tuning and model choices used five fixed folds of the Development set. Under this protocol the Test set was scored once, after the model choices had been frozen and recorded. The same Test splits had been used in earlier exploratory work (see Limitations).</li>
     <li><strong>Benchmarks.</strong> XGBoost and LightGBM, each with one-hot encoded and with native categorical inputs (four arms per dataset), tuned under the same declared search budget.</li>
     <li><strong>Information-family refits.</strong> XGBoost with native categorical inputs was retrained and retuned, with the same ten random hyperparameter candidates, on four sets of families per dataset: all families, all without P, all without B (LendingClub) or H (Bondora), and core fields only. All four were evaluated on the same Test loans.</li>
-    <li><strong>Reliance.</strong> For the refit model with all families, each family's columns were permuted together on the Development folds (5 folds × 20 permutations) and the drop in performance was recorded.</li>
+    <li><strong>Reliance.</strong> For the refit model with all families, each tested group of columns (P; B or H; and both together) was permuted together on the Development folds (5 folds × 20 permutations) and the drop in performance was recorded.</li>
     <li><strong>Metric.</strong> Average precision (AP), which summarises how well a model ranks defaulted loans above repaid ones. It is always reported next to the default rate, which is the AP expected from a ranking with no skill.</li>
     <li><strong>Uncertainty.</strong> Paired percentile bootstrap intervals (2,000 replicates) for every Test AP and every difference between models. LendingClub resamples loans; Bondora resamples borrowers with all their loans, because one borrower can hold several. The intervals are nominal 95 % intervals, not adjusted for multiple comparisons.</li>
   </ul>
@@ -118,15 +118,15 @@
         <line class="grid" x1="230" y1="34" x2="230" y2="138"/><line class="grid" x1="315" y1="34" x2="315" y2="138"/><line class="grid" x1="400" y1="34" x2="400" y2="138"/><line class="grid" x1="485" y1="34" x2="485" y2="138"/><line class="grid" x1="570" y1="34" x2="570" y2="138"/>
         <line class="zero" x1="230" y1="34" x2="230" y2="138"/>
         <text class="tick-label" x="230" y="154" text-anchor="middle">0</text><text class="tick-label" x="315" y="154" text-anchor="middle">0.02</text><text class="tick-label" x="400" y="154" text-anchor="middle">0.04</text><text class="tick-label" x="485" y="154" text-anchor="middle">0.06</text><text class="tick-label" x="570" y="154" text-anchor="middle">0.08</text>
-        <g><title>Bureau fields added to core fields: +0.0701 [0.0662, 0.0743]</title>
-          <text class="row-label" x="8" y="52">Bureau fields (B) added to C</text>
+        <g><title>Bureau-tagged fields added to core fields: +0.0701 [0.0662, 0.0743]</title>
+          <text class="row-label" x="8" y="52">Bureau-tagged (B) added to C</text>
           <line class="ci" x1="511.4" y1="48" x2="545.8" y2="48"/><circle class="pt" cx="527.9" cy="48" r="5"/>
           <text class="value" x="580" y="52">+0.0701 [0.0662, 0.0743]</text></g>
         <g><title>Platform fields added to core fields: +0.0429 [0.0398, 0.0462]</title>
           <text class="row-label" x="8" y="78">Platform fields (P) added to C</text>
           <line class="ci" x1="399.2" y1="74" x2="426.4" y2="74"/><circle class="pt" cx="412.3" cy="74" r="5"/>
           <text class="value" x="580" y="78">+0.0429 [0.0398, 0.0462]</text></g>
-        <g><title>Bureau fields added to core plus platform fields: +0.0312 [0.0284, 0.0342]</title>
+        <g><title>Bureau-tagged fields added to core plus platform fields: +0.0312 [0.0284, 0.0342]</title>
           <text class="row-label" x="8" y="104">B added to C + P</text>
           <line class="ci" x1="350.7" y1="100" x2="375.4" y2="100"/><circle class="pt" cx="362.6" cy="100" r="5"/>
           <text class="value" x="580" y="104">+0.0312 [0.0284, 0.0342]</text></g>
@@ -140,15 +140,15 @@
         <line class="grid" x1="230" y1="202" x2="230" y2="306"/><line class="grid" x1="366" y1="202" x2="366" y2="306"/><line class="grid" x1="434" y1="202" x2="434" y2="306"/><line class="grid" x1="502" y1="202" x2="502" y2="306"/><line class="grid" x1="570" y1="202" x2="570" y2="306"/>
         <line class="zero" x1="298" y1="202" x2="298" y2="306"/>
         <text class="tick-label" x="230" y="322" text-anchor="middle">−0.005</text><text class="tick-label" x="298" y="322" text-anchor="middle">0</text><text class="tick-label" x="366" y="322" text-anchor="middle">0.005</text><text class="tick-label" x="434" y="322" text-anchor="middle">0.010</text><text class="tick-label" x="502" y="322" text-anchor="middle">0.015</text><text class="tick-label" x="570" y="322" text-anchor="middle">0.020</text>
-        <g><title>Borrowing history added to core fields: +0.0125 [0.0083, 0.0166]</title>
-          <text class="row-label" x="8" y="220">Borrowing history (H) added to C</text>
+        <g><title>History-tagged fields added to core fields: +0.0125 [0.0083, 0.0166]</title>
+          <text class="row-label" x="8" y="220">History-tagged (H) added to C</text>
           <line class="ci" x1="410.9" y1="216" x2="523.8" y2="216"/><circle class="pt" cx="468" cy="216" r="5"/>
           <text class="value" x="580" y="220">+0.0125 [0.0083, 0.0166]</text></g>
         <g><title>Platform outputs added to core fields: +0.0097 [0.0042, 0.0150]</title>
           <text class="row-label" x="8" y="246">Platform outputs (P) added to C</text>
           <line class="ci" x1="355.1" y1="242" x2="502" y2="242"/><circle class="pt" cx="429.9" cy="242" r="5"/>
           <text class="value" x="580" y="246">+0.0097 [0.0042, 0.0150]</text></g>
-        <g><title>History added to core plus platform outputs: +0.0061 [0.0020, 0.0100]</title>
+        <g><title>History-tagged fields added to core plus platform outputs: +0.0061 [0.0020, 0.0100]</title>
           <text class="row-label" x="8" y="272">H added to C + P</text>
           <line class="ci" x1="325.2" y1="268" x2="434" y2="268"/><circle class="pt" cx="381" cy="268" r="5"/>
           <text class="value" x="580" y="272">+0.0061 [0.0020, 0.0100]</text></g>
@@ -217,7 +217,7 @@
     <dt>Development / Test</dt><dd>The Development set is used for all fitting and choices. The Test set is held out and, under the frozen protocol, scored once at the end.</dd>
     <dt>Bureau-tagged, history-tagged</dt><dd>Fields whose recorded source is the credit bureau (B) or the borrower's earlier loans on the platform (H). Other families can still carry related information.</dd>
     <dt>Refit contrast</dt><dd>The difference in Test AP between two models that were each trained and tuned on a different set of information families.</dd>
-    <dt>Reliance</dt><dd>The drop in AP when a family's columns are shuffled across loans in an already fitted model.</dd>
+    <dt>Reliance</dt><dd>The drop in AP when a group of columns is shuffled across loans in an already fitted model.</dd>
     <dt>Paired bootstrap</dt><dd>Test loans (or borrowers) are resampled with replacement 2,000 times, and every model is scored on the same resample, so that differences between models are estimated on identical data.</dd>
   </dl>
 </section>

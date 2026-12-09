@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master's thesis: the incremental value of information sources in default prediction — Truong Manh Nguyen</title>
+<meta name="description" content="Master's thesis in progress (University of Pisa): what credit-bureau, platform and borrowing-history information add to default-prediction models on LendingClub and Bondora data, evaluated with refits, a single held-out Test evaluation and paired bootstrap intervals.">
+<link rel="canonical" href="https://truong-manh-nguyen.github.io/research-thesis.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Master's thesis: the incremental value of information sources in default prediction">
+<meta property="og:description" content="Retrained models with and without each information source, a single held-out Test evaluation and paired bootstrap intervals, on LendingClub and Bondora loans.">
+<meta property="og:url" content="https://truong-manh-nguyen.github.io/research-thesis.html">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="site-title" href="index.html">Truong Manh Nguyen</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="research.html" aria-current="true">Research</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="teaching.html">Teaching &amp; Mentoring</a></li>
+        <li><a href="cv.html">CV</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="prose">
+
+<div class="page-head">
+  <p class="eyebrow"><a href="research.html">Research</a> · Master's thesis</p>
+  <h1>The incremental value of information sources in default prediction</h1>
+  <p class="meta">MSc in Data Science and Business Informatics, University of Pisa · research partly carried out during an Erasmus+ exchange at the University of Graz · 2026–present</p>
+  <ul class="labels"><li><span class="label progress">In progress</span></li><li><span class="label">Individual research</span></li><li><span class="label done">Accepted Test results reported</span></li></ul>
+  <p class="small">Working title; the registered title may differ.</p>
+</div>
+
+<dl class="facts">
+  <dt>Question</dt><dd>How much does each kind of information add to a default-prediction model once the others are already in it?</dd>
+  <dt>Data</dt><dd>LendingClub (United States) and Bondora (Estonia, Finland, Spain and Slovakia) peer-to-peer loans</dd>
+  <dt>Methods</dt><dd>Gradient boosting (XGBoost, LightGBM), retraining with and without each information family, permutation-based reliance, paired bootstrap intervals; graph neural networks in progress</dd>
+  <dt>My role</dt><dd>Individual project under academic supervision</dd>
+</dl>
+
+<section aria-labelledby="motivation">
+  <h2 id="motivation">Question and motivation</h2>
+  <p>A credit model usually sees several kinds of information at once: what the applicant reports, what a credit bureau records, what the lending platform has already computed, and, for returning customers, their history on the platform. These sources overlap. A model can lean heavily on one of them even though the others could replace most of what it provides.</p>
+  <p>My thesis asks how much each source adds once the others are in the model, and how the answer depends on the way it is measured. One way is to perturb a source in a fitted model and see how much its predictions suffer (reliance). The other is to remove the source, retrain and retune the model, and measure what is lost on held-out data (the refit contrast). The first describes how a particular model uses the information; the second is closer to asking whether the information is needed at all.</p>
+</section>
+
+<section aria-labelledby="contribution">
+  <h2 id="contribution">My contribution</h2>
+  <p>The thesis is my individual project. I prepared both datasets, specified the evaluation protocol in advance of the held-out evaluation, and ran the experiments. Each reported run was re-executed on a fresh cloud runtime for verification before it was accepted. Code and run records are kept in a private repository until the thesis is submitted.</p>
+</section>
+
+<section aria-labelledby="data">
+  <h2 id="data">Data</h2>
+  <p>Both datasets are public loan books with known outcomes. I kept loans with a final outcome (repaid or defaulted) and removed fields that are only known after a loan is issued. The table shows how the samples shrink from the raw files to the cohorts used.</p>
+  <div class="table-wrap">
+    <table>
+      <caption>Sample sizes (number of loans)</caption>
+      <thead><tr><th scope="col">Stage</th><th scope="col" class="num">LendingClub</th><th scope="col" class="num">Bondora</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Raw records</th><td class="num">2,260,668</td><td class="num">179,235</td></tr>
+        <tr><th scope="row">Loans with a final outcome</th><td class="num">1,345,350</td><td class="num">121,461</td></tr>
+        <tr><th scope="row">Analysis cohort after cleaning</th><td class="num">1,341,024</td><td class="num">120,545</td></tr>
+        <tr><th scope="row">Development set</th><td class="num">1,206,921</td><td class="num">108,490</td></tr>
+        <tr><th scope="row">Test set (held out)</th><td class="num">134,103</td><td class="num">12,055</td></tr>
+        <tr><th scope="row">Default rate in the Test set</th><td class="num">0.199</td><td class="num">0.588</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>I group the input fields into <strong>information families</strong>: core application fields (C), credit-bureau fields (B, LendingClub), the borrower's earlier history on the platform (H, Bondora), and fields the platform itself generates, such as grades, interest rates and its own risk estimates (P).</p>
+</section>
+
+<section aria-labelledby="method">
+  <h2 id="method">Method and evaluation protocol</h2>
+  <ul>
+    <li><strong>Separation of development and testing.</strong> All tuning and model choices used five fixed folds of the Development set. The Test set was used once, after the model choices had been frozen and recorded.</li>
+    <li><strong>Models.</strong> Cost-weighted XGBoost and LightGBM with one-hot encoded and native categorical inputs, each tuned under the same declared search budget.</li>
+    <li><strong>Information-family refits.</strong> For each combination of families, a model was retrained and retuned on the same folds and evaluated on the same Test loans.</li>
+    <li><strong>Reliance.</strong> For the model with all families, each family's columns were permuted together on the Development folds (5 folds × 20 permutations) and the drop in performance was recorded.</li>
+    <li><strong>Metric.</strong> Average precision (AP), which summarises how well a model ranks defaulted loans above repaid ones. It is always reported next to the default rate, which is the AP of a random ranking.</li>
+    <li><strong>Uncertainty.</strong> Paired percentile bootstrap intervals (2,000 replicates) for every Test AP and every difference between models. LendingClub resamples loans; Bondora resamples borrowers with all their loans, because one borrower can hold several. The intervals are nominal 95 % intervals, not adjusted for multiple comparisons.</li>
+  </ul>
+  <p>An independent audit recomputed every published Test value from the saved predictions before the results were accepted in November 2026.</p>
+</section>
+
+<section aria-labelledby="results">
+  <h2 id="results">Main results</h2>
+  <p class="small">Accepted Test results, November 2026. Values are Test AP or differences in Test AP, with nominal 95 % paired bootstrap intervals in brackets.</p>
+
+  <h3>Tuning and model choice made little difference</h3>
+  <p>Tuning under the declared budget improved Test AP by about 0.002–0.003 on LendingClub and 0.003–0.008 on Bondora. The best LendingClub model, LightGBM with one-hot encoding, reached a Test AP of 0.429 [0.423, 0.436] against a default rate of 0.199. On Bondora, where 59 % of loans in the cohort defaulted, the tuned models reached 0.818–0.821. Differences between libraries and encodings were at most 0.003 AP.</p>
+
+  <h3>Bureau and platform information overlap on LendingClub</h3>
+  <p>Adding the bureau fields to the core application fields raised Test AP by 0.070 [0.066, 0.074]. Adding the platform's fields to the core fields raised it by 0.043, but by only 0.004 [0.002, 0.006] once the bureau fields were present. LendingClub's grades and interest rates are partly derived from bureau data, so this pattern points to overlapping signal rather than to one source substituting for the other.</p>
+
+  <h3>Borrowing history adds a small amount on Bondora</h3>
+  <p>Adding the borrower's earlier history on the platform to the core fields raised Test AP by 0.0125 [0.0083, 0.0166]. History still added 0.0061 [0.0020, 0.0100] when the platform's own risk outputs were already in the model. In the reverse direction, once history was present, the platform outputs added 0.0034 [−0.0017, 0.0083] on Test, an interval that includes zero, although they had added 0.011 on the Development folds. I report this gap as observed; no model was changed after the Test evaluation. One of the history fields only records whether a borrower is new or returning, so part of the gain may simply reflect whether someone has borrowed before.</p>
+
+  <figure>
+    <div class="chart">
+      <svg viewBox="0 0 730 335" role="img" aria-labelledby="fig1-title fig1-desc" xmlns="http://www.w3.org/2000/svg">
+        <title id="fig1-title">Change in Test average precision when one information family is added</title>
+        <desc id="fig1-desc">Two panels. LendingClub: bureau fields added to core fields +0.0701; platform fields added to core fields +0.0429; bureau fields added to core plus platform +0.0312; platform fields added to core plus bureau +0.0041. Bondora: borrowing history added to core fields +0.0125; platform outputs added to core fields +0.0097; history added to core plus platform +0.0061; platform outputs added to core plus history +0.0034, with an interval from −0.0017 to +0.0083 that includes zero. All other intervals exclude zero.</desc>
+        <!-- LendingClub panel: x = 230 + v * 4250 -->
+        <text class="panel-title" x="8" y="22">LendingClub (default rate 0.199)</text>
+        <line class="grid" x1="230" y1="34" x2="230" y2="138"/><line class="grid" x1="315" y1="34" x2="315" y2="138"/><line class="grid" x1="400" y1="34" x2="400" y2="138"/><line class="grid" x1="485" y1="34" x2="485" y2="138"/><line class="grid" x1="570" y1="34" x2="570" y2="138"/>
+        <line class="zero" x1="230" y1="34" x2="230" y2="138"/>
+        <text class="tick-label" x="230" y="154" text-anchor="middle">0</text><text class="tick-label" x="315" y="154" text-anchor="middle">0.02</text><text class="tick-label" x="400" y="154" text-anchor="middle">0.04</text><text class="tick-label" x="485" y="154" text-anchor="middle">0.06</text><text class="tick-label" x="570" y="154" text-anchor="middle">0.08</text>
+        <g><title>Bureau fields added to core fields: +0.0701 [0.0662, 0.0743]</title>
+          <text class="row-label" x="8" y="52">Bureau fields (B) added to C</text>
+          <line class="ci" x1="511.4" y1="48" x2="545.8" y2="48"/><circle class="pt" cx="527.9" cy="48" r="5"/>
+          <text class="value" x="580" y="52">+0.0701 [0.0662, 0.0743]</text></g>
+        <g><title>Platform fields added to core fields: +0.0429 [0.0398, 0.0462]</title>
+          <text class="row-label" x="8" y="78">Platform fields (P) added to C</text>
+          <line class="ci" x1="399.2" y1="74" x2="426.4" y2="74"/><circle class="pt" cx="412.3" cy="74" r="5"/>
+          <text class="value" x="580" y="78">+0.0429 [0.0398, 0.0462]</text></g>
+        <g><title>Bureau fields added to core plus platform fields: +0.0312 [0.0284, 0.0342]</title>
+          <text class="row-label" x="8" y="104">B added to C + P</text>
+          <line class="ci" x1="350.7" y1="100" x2="375.4" y2="100"/><circle class="pt" cx="362.6" cy="100" r="5"/>
+          <text class="value" x="580" y="104">+0.0312 [0.0284, 0.0342]</text></g>
+        <g><title>Platform fields added to core plus bureau fields: +0.0041 [0.0023, 0.0058]</title>
+          <text class="row-label" x="8" y="130">P added to C + B</text>
+          <line class="ci" x1="239.8" y1="126" x2="254.7" y2="126"/><circle class="pt" cx="247.4" cy="126" r="5"/>
+          <text class="value" x="580" y="130">+0.0041 [0.0023, 0.0058]</text></g>
+
+        <!-- Bondora panel: x = 298 + v * 13600 -->
+        <text class="panel-title" x="8" y="190">Bondora (default rate 0.588; different scale)</text>
+        <line class="grid" x1="230" y1="202" x2="230" y2="306"/><line class="grid" x1="366" y1="202" x2="366" y2="306"/><line class="grid" x1="434" y1="202" x2="434" y2="306"/><line class="grid" x1="502" y1="202" x2="502" y2="306"/><line class="grid" x1="570" y1="202" x2="570" y2="306"/>
+        <line class="zero" x1="298" y1="202" x2="298" y2="306"/>
+        <text class="tick-label" x="230" y="322" text-anchor="middle">−0.005</text><text class="tick-label" x="298" y="322" text-anchor="middle">0</text><text class="tick-label" x="366" y="322" text-anchor="middle">0.005</text><text class="tick-label" x="434" y="322" text-anchor="middle">0.010</text><text class="tick-label" x="502" y="322" text-anchor="middle">0.015</text><text class="tick-label" x="570" y="322" text-anchor="middle">0.020</text>
+        <g><title>Borrowing history added to core fields: +0.0125 [0.0083, 0.0166]</title>
+          <text class="row-label" x="8" y="220">Borrowing history (H) added to C</text>
+          <line class="ci" x1="410.9" y1="216" x2="523.8" y2="216"/><circle class="pt" cx="468" cy="216" r="5"/>
+          <text class="value" x="580" y="220">+0.0125 [0.0083, 0.0166]</text></g>
+        <g><title>Platform outputs added to core fields: +0.0097 [0.0042, 0.0150]</title>
+          <text class="row-label" x="8" y="246">Platform outputs (P) added to C</text>
+          <line class="ci" x1="355.1" y1="242" x2="502" y2="242"/><circle class="pt" cx="429.9" cy="242" r="5"/>
+          <text class="value" x="580" y="246">+0.0097 [0.0042, 0.0150]</text></g>
+        <g><title>History added to core plus platform outputs: +0.0061 [0.0020, 0.0100]</title>
+          <text class="row-label" x="8" y="272">H added to C + P</text>
+          <line class="ci" x1="325.2" y1="268" x2="434" y2="268"/><circle class="pt" cx="381" cy="268" r="5"/>
+          <text class="value" x="580" y="272">+0.0061 [0.0020, 0.0100]</text></g>
+        <g><title>Platform outputs added to core plus history: +0.0034 [−0.0017, 0.0083]; interval includes zero</title>
+          <text class="row-label" x="8" y="298">P added to C + H</text>
+          <line class="ci" x1="274.9" y1="294" x2="410.9" y2="294"/><circle class="pt open" cx="344.2" cy="294" r="5"/>
+          <text class="value" x="580" y="298">+0.0034 [−0.0017, 0.0083]</text></g>
+      </svg>
+    </div>
+    <figcaption><strong>Figure 1.</strong> Change in Test average precision when one information family is added to a model that is retrained and retuned under the same budget, with nominal 95 % paired bootstrap intervals (borrower-clustered for Bondora). C: core application fields; B: credit-bureau fields; P: platform-generated fields; H: earlier borrowing history on the platform. The panels use different scales. The open circle marks the only interval that includes zero.</figcaption>
+  </figure>
+
+  <h3>A model's reliance on a source overstates what is lost without it</h3>
+  <p>For every family, permuting its columns in the full model cost far more AP on the Development folds than removing the family and retuning. On LendingClub, for example, permuting the platform columns reduced AP by 0.054, while retraining without them cost 0.004. A retrained model can recover most of the signal from correlated fields, so a large reliance score says how a particular model uses a source, not that the source is irreplaceable.</p>
+</section>
+
+<section aria-labelledby="progress">
+  <h2 id="progress">Work in progress</h2>
+  <ul>
+    <li><strong>Graph models.</strong> I am testing whether linking similar loans in a graph helps prediction. GraphSAGE models have been compared on the Development folds with a feature-only neural network and with a control graph in which each loan's neighbours are chosen at random. These Development results have not yet passed review, and the held-out Test evaluation has not been run, so no graph-model results are reported here.</li>
+    <li><strong>Explanation methods.</strong> An earlier exploratory comparison of two graph explanation methods (GNNExplainer and PGExplainer) used a previous version of the pipeline. It has not been repeated under the current protocol, and its results are not reported.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="limitations">
+  <h2 id="limitations">Limitations</h2>
+  <ul>
+    <li><strong>Retrospective benchmark.</strong> The results describe the retained historical cohorts, which were partly shaped by outcome-dependent cleaning rules. They do not describe performance on future loans or in a deployed system. Both Test sets had also been used in earlier exploratory work.</li>
+    <li><strong>Predictive, not causal.</strong> A refit contrast measures the improvement in AP that is attainable under the stated tuning budget. It is not the effect of information on repayment, and it does not show why a field predicts default.</li>
+    <li><strong>Overlapping families.</strong> Platform outputs are partly built from bureau data (LendingClub) or from undocumented inputs (Bondora). Bondora's risk outputs may also have been recalculated after a loan was funded, so I make no claim about the information available when the lending decision was made. The family definitions were narrowed after the results were seen, following review.</li>
+    <li><strong>Uncertainty.</strong> The intervals are conditional on the saved predictions. They do not include variation from random seeds or model selection, and the LendingClub intervals assume that loans are independent.</li>
+    <li><strong>Comparison across datasets.</strong> The families are not identical across the two datasets (for example, Bondora's core fields include a national credit grade), so differences between the datasets are descriptive only.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="status">
+  <h2 id="status">Status</h2>
+  <p>Data preparation, the gradient-boosting benchmarks and the information-family analysis are complete; their Test results were accepted in November 2026. The graph-model experiments are in progress, and the thesis has not yet been submitted.</p>
+  <p class="small">Earlier versions of this website reported exploratory results from a previous pipeline, for example a LightGBM Test AP of 0.430 and a permutation-based reliance share of 21–26 %. The results above replace them.</p>
+</section>
+
+<section aria-labelledby="terms">
+  <h2 id="terms">Terms used on this page</h2>
+  <dl class="facts">
+    <dt>AP</dt><dd>Average precision: a summary of the precision–recall curve, equal to the precision averaged over the points at which each defaulted loan is reached in the ranking. A random ranking scores the default rate.</dd>
+    <dt>Development / Test</dt><dd>The Development set is used for all fitting and choices. The Test set is held out and scored once at the end.</dd>
+    <dt>Refit contrast</dt><dd>The difference in Test AP between two models that were each trained and tuned on a different set of information families.</dd>
+    <dt>Reliance</dt><dd>The drop in AP when a family's columns are shuffled across loans in an already fitted model.</dd>
+    <dt>Paired bootstrap</dt><dd>Test loans (or borrowers) are resampled with replacement 2,000 times, and every model is scored on the same resample, so that differences between models are estimated on identical data.</dd>
+  </dl>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="inner">
+    <p>© 2026 Truong Manh Nguyen · Updated December 2026 · Static site; no cookies or tracking.</p>
+    <ul>
+      <li><a href="mailto:manhtruongatm@gmail.com">Email</a></li>
+      <li><a href="https://github.com/Truong-Manh-Nguyen" rel="me noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/truong-nguyen-manh/" rel="me noopener">LinkedIn</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

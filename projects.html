@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects — Truong Manh Nguyen</title>
+<meta name="description" content="Selected team course projects from the MSc in Data Science and Business Informatics (University of Pisa): model selection, imbalanced learning and SHAP, topic modelling with BERTopic, and a decision-support system.">
+<link rel="canonical" href="https://truong-manh-nguyen.github.io/projects.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Projects — Truong Manh Nguyen">
+<meta property="og:description" content="Team course projects in machine learning, explainability, text analysis and decision support.">
+<meta property="og:url" content="https://truong-manh-nguyen.github.io/projects.html">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="site-title" href="index.html">Truong Manh Nguyen</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="teaching.html">Teaching &amp; Mentoring</a></li>
+        <li><a href="cv.html">CV</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="page-head">
+  <h1>Projects</h1>
+  <p>Team projects from my MSc in Data Science and Business Informatics at the University of Pisa. They are coursework, not independent research, and each one was a team effort. The figures come from the teams' reports and notebooks and have not been reproduced separately.</p>
+</div>
+
+<section id="ml-xai" aria-labelledby="g1">
+  <h2 id="g1">Machine learning, model selection and explainability</h2>
+
+  <article class="project" id="ml" aria-labelledby="p-ml">
+    <h3 id="p-ml">Model selection on the MONK benchmarks and the ML-CUP regression task</h3>
+    <ul class="labels"><li><span class="label team">Team of two, with Thi Hien Do</span></li><li><span class="label">Machine Learning course · 2025/2026</span></li></ul>
+    <p><strong>Problem.</strong> Compare model families and neural-network libraries under one validation scheme, on three MONK classification benchmarks and on the course's ML-CUP 2025 regression task with a blind test set.</p>
+    <p><strong>Methods.</strong> For MONK, one-hot encoded inputs and stratified 3-fold cross-validated grid search over SVMs, k-nearest neighbours (k-NN), random forests and neural networks (scikit-learn and Keras). For ML-CUP, an 80/20 split with an internal test set, principal component analysis, and 5-fold cross-validated grid search over k-NN, support vector regression, random forests, XGBoost and neural networks (scikit-learn, Keras and PyTorch, with SGD or Adam, L2 regularisation and early stopping).</p>
+    <p><strong>Outcome.</strong> The team chose k-NN as the final ML-CUP model on internal-test error and runtime, retrained it on all training data and submitted predictions for the blind test set. Because the internal test set informed the choice, its error is not an unbiased estimate.</p>
+    <div class="figure-grid">
+      <figure>
+        <a class="zoom" href="assets/img/ml-cup-learning-curve.webp"><img src="assets/img/ml-cup-learning-curve.webp" width="989" height="490" loading="lazy" alt="Learning curve of mean training and validation error (MEE) over 500 epochs for the Keras neural network trained with Adam on ML-CUP; training error falls to about 12.6 while validation error levels off at about 17.5."><span class="visually-hidden"> (open full-size image)</span></a>
+        <figcaption>Cross-validated learning curve of the best Keras (Adam) network on ML-CUP. The final selected model was k-NN.</figcaption>
+      </figure>
+      <figure>
+        <a class="zoom" href="assets/img/ml-monk-roc.webp"><img src="assets/img/ml-monk-roc.webp" width="1156" height="411" loading="lazy" alt="Three ROC panels for MONK-1, one each for k-NN, SVM and random forest; the legends report AUC 0.913 for k-NN, 1.000 for SVM and 0.997 for random forest."><span class="visually-hidden"> (open full-size image)</span></a>
+        <figcaption>ROC curves of the tuned k-NN, SVM and random forest on MONK-1, with AUC values as reported in the team report.</figcaption>
+      </figure>
+    </div>
+    <p><a href="https://github.com/Truong-Manh-Nguyen/Machine-Learning-project" rel="noopener">Repository<span class="visually-hidden"> for the machine-learning project</span></a></p>
+  </article>
+
+  <article class="project" id="dm2" aria-labelledby="p-dm2">
+    <h3 id="p-dm2">Imbalanced learning, explainability and time series on film data</h3>
+    <ul class="labels"><li><span class="label team">Team project</span></li><li><span class="label">Data Mining II · 2025</span></li></ul>
+    <p><strong>Problem.</strong> An end-to-end analysis of IMDb film records and box-office revenue curves, covering the advanced part of the data-mining curriculum.</p>
+    <p><strong>Methods.</strong> Outliers flagged by majority vote over six detectors (LOF, LODA, Isolation Forest, HBOS, CBLOF, ABOD). Under-sampling, over-sampling (SMOTE, ADASYN) and class weighting compared for an imbalanced rating target. SVMs, neural networks, ensembles and XGBoost trained for classification and regression and explained with SHAP. Revenue curves clustered with K-means (Euclidean distance and dynamic time warping) and DBSCAN, searched for recurring patterns with the matrix profile, and classified with Rocket, shapelets and k-NN.</p>
+    <p><strong>Outcome.</strong> The figures below summarise two of the analyses; their values are as recorded in the team's notebooks.</p>
+    <div class="figure-grid">
+      <figure>
+        <a class="zoom" href="assets/img/dm2-shap.webp"><img src="assets/img/dm2-shap.webp" width="770" height="940" loading="lazy" alt="SHAP beeswarm plot for one rating class, ranking film features by impact; title type, start year, runtime and rating count have the largest effects."><span class="visually-hidden"> (open full-size image)</span></a>
+        <figcaption>SHAP summary plot for one class of the rating classifier (ratings in the interval (8, 9]).</figcaption>
+      </figure>
+      <figure>
+        <a class="zoom" href="assets/img/dm2-undersampling-roc.webp"><img src="assets/img/dm2-undersampling-roc.webp" width="390" height="392" loading="lazy" alt="Test-set ROC curves comparing a no-resampling baseline with decision trees tuned after five under-sampling methods (random under-sampling, condensed nearest neighbour, edited nearest neighbour, Tomek links, cluster centroids); AUC values in the legend range from 0.69 to 0.78."><span class="visually-hidden"> (open full-size image)</span></a>
+        <figcaption>ROC curves for five under-sampling strategies against a no-resampling baseline, with AUC values as recorded in the team notebook.</figcaption>
+      </figure>
+    </div>
+    <p><a href="https://github.com/Truong-Manh-Nguyen/Data-Mining-Advanced-Topics-and-Applications" rel="noopener">Repository<span class="visually-hidden"> for Data Mining II</span></a></p>
+  </article>
+
+  <article class="project" id="dm1" aria-labelledby="p-dm1">
+    <h3 id="p-dm1">Data-mining fundamentals on IMDb data</h3>
+    <ul class="labels"><li><span class="label team">Team of three</span></li><li><span class="label">Data Mining I · 2024/2025</span></li></ul>
+    <p><strong>Problem and methods.</strong> Data understanding and preparation (missing values, Mahalanobis-distance outliers, transformations, correlations), followed by clustering (K-means, DBSCAN, hierarchical), classification (k-NN, decision trees, naïve Bayes), association rules (Apriori, FP-Growth) and regression (linear, ridge, lasso, decision tree, k-NN).</p>
+    <div class="figure-grid">
+      <figure>
+        <a class="zoom" href="assets/img/dm1-pca-clusters.webp"><img src="assets/img/dm1-pca-clusters.webp" width="429" height="351" loading="lazy" alt="Scatter plot of IMDb titles on the first two principal components, coloured by four K-means clusters."><span class="visually-hidden"> (open full-size image)</span></a>
+        <figcaption>K-means clusters of IMDb titles shown on two principal components.</figcaption>
+      </figure>
+      <figure>
+        <a class="zoom" href="assets/img/dm1-dendrogram.webp"><img src="assets/img/dm1-dendrogram.webp" width="415" height="289" loading="lazy" alt="Dendrogram from Ward-linkage hierarchical clustering of IMDb titles."><span class="visually-hidden"> (open full-size image)</span></a>
+        <figcaption>Ward-linkage dendrogram from the hierarchical clustering.</figcaption>
+      </figure>
+    </div>
+    <p><a href="https://github.com/Truong-Manh-Nguyen/Data-Mining_Imdb_project" rel="noopener">Repository<span class="visually-hidden"> for Data Mining I</span></a></p>
+  </article>
+</section>
+
+<section aria-labelledby="g2">
+  <h2 id="g2">Text and network analysis</h2>
+
+  <article class="project" id="sci" aria-labelledby="p-sci">
+    <h3 id="p-sci">Topic modelling of research on drone technologies for a market-entry study</h3>
+    <ul class="labels"><li><span class="label team">Team of four</span></li><li><span class="label">Strategic and Competitive Intelligence · 2025</span></li></ul>
+    <p><strong>Problem.</strong> A market-intelligence study of drone light shows in Italy: which technology topics and intelligence questions matter for a company entering the market?</p>
+    <p><strong>My contribution.</strong> I adapted and ran the course-provided BERTopic notebook on Scopus records of scientific publications about drone technologies. I used all-MiniLM-L6-v2 sentence embeddings, fixed the UMAP random seed so that the topics could be reproduced, compared raw with lemmatised text, and used maximal marginal relevance to select topic keywords.</p>
+    <p><strong>Team methods.</strong> Porter's Five Forces, SWOT and VUCA analyses; a dictionary-based keyword analysis of abstracts; and an interactive R Shiny dashboard with a network of technology keywords that appear in the same publications. Candidate intelligence questions were drafted with ChatGPT under a team-defined rule set, and the team chose the final questions.</p>
+    <p><strong>Outcome.</strong> Course grade 30/30 cum laude.</p>
+    <div class="figure-grid">
+      <figure>
+        <a class="zoom" href="assets/img/sci-keywords.webp"><img src="assets/img/sci-keywords.webp" width="1000" height="543" loading="lazy" alt="Horizontal bar chart of the 30 technology keywords from a predefined dictionary most often matched in the abstracts of the analysed publications; surveillance, machine learning and deep learning have the most matches."><span class="visually-hidden"> (open full-size image)</span></a>
+        <figcaption>Matches to a predefined technology-keyword dictionary in the abstracts of the analysed publications.</figcaption>
+      </figure>
+    </div>
+    <p><a href="https://github.com/Truong-Manh-Nguyen/Strategic-and-Competitive-Intelligence-Analysis" rel="noopener">Repository<span class="visually-hidden"> for the competitive-intelligence project</span></a></p>
+  </article>
+</section>
+
+<section aria-labelledby="g3">
+  <h2 id="g3">Decision support and business intelligence</h2>
+
+  <article class="project" id="dss" aria-labelledby="p-dss">
+    <h3 id="p-dss">A decision-support system for a music-streaming business</h3>
+    <ul class="labels"><li><span class="label team">Team of two, with Thi Hien Do</span></li><li><span class="label">Laboratory of Data Science / Decision Support Systems · 2025/2026</span></li></ul>
+    <p><strong>Problem.</strong> The course brief was to simulate a decision-support system for a music-streaming company, starting from two raw files (track metadata with lyrics, and artist profiles). In the simulated case, a streaming platform and a record label use the analyses to plan release timing, promotion and content.</p>
+    <p><strong>Methods.</strong> Artist records completed from public sources with geocoding (OpenStreetMap Nominatim) and regular expressions; tracks profiled with K-means on eight acoustic features and topic modelling of lyrics. A snowflake-style data warehouse with a song-level fact table and a bridge table for songs with several artists, loaded by a batched Python loader. SSIS data flows for the set queries and two team-proposed ones; an SSAS cube with MDX queries; Power BI dashboards.</p>
+    <p><strong>Outcome and limits.</strong> A working pipeline from raw files to dashboards. This was a simulated case: the analyses describe associations in a course dataset, and no benefit to an organisation was measured.</p>
+    <div class="figure-grid">
+      <figure>
+        <a class="zoom" href="assets/img/dss-schema.webp"><img src="assets/img/dss-schema.webp" width="842" height="511" loading="lazy" alt="Database diagram of the data warehouse: a central Published_song_fact table linked to date, album, category, lyrics and song_artist tables, with artist and artist_geography tables forming the snowflake."><span class="visually-hidden"> (open full-size image)</span></a>
+        <figcaption>Data-warehouse schema designed by the team (SQL Server diagram).</figcaption>
+      </figure>
+      <figure>
+        <a class="zoom" href="assets/img/dss-dashboard.webp"><img src="assets/img/dss-dashboard.webp" width="1200" height="679" loading="lazy" alt="Power BI dashboard with six panels: total streams by region, by day of the week, by season, by lyrics category and by week of the year, and the count of published songs by artist age range, each split by lyrics category."><span class="visually-hidden"> (open full-size image)</span></a>
+        <figcaption>Power BI dashboard from the team report (course dataset, descriptive).</figcaption>
+      </figure>
+    </div>
+  </article>
+</section>
+
+</main>
+
+<footer>
+  <div class="inner">
+    <p>© 2026 Truong Manh Nguyen · Updated December 2026 · Static site; no cookies or tracking.</p>
+    <ul>
+      <li><a href="mailto:manhtruongatm@gmail.com">Email</a></li>
+      <li><a href="https://github.com/Truong-Manh-Nguyen" rel="me noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/truong-nguyen-manh/" rel="me noopener">LinkedIn</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research internship: small-object detection for anti-littering monitoring — Truong Manh Nguyen</title>
+<meta name="description" content="Research internship (2025, National Chung Cheng University, Taiwan): fine-tuning the RF-DETR transformer detector to find litter and discarded cigarettes in public-space video, with reported results and their limitations.">
+<link rel="canonical" href="https://truong-manh-nguyen.github.io/research-taiwan.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Research internship: small-object detection for anti-littering monitoring">
+<meta property="og:description" content="Fine-tuning a transformer-based detector for very small objects in video (Taiwan, 2025).">
+<meta property="og:url" content="https://truong-manh-nguyen.github.io/research-taiwan.html">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="site-title" href="index.html">Truong Manh Nguyen</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="research.html" aria-current="true">Research</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="teaching.html">Teaching &amp; Mentoring</a></li>
+        <li><a href="cv.html">CV</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="prose">
+
+<div class="page-head">
+  <p class="eyebrow"><a href="research.html">Research</a> · Research internship</p>
+  <h1>Small-object detection for anti-littering monitoring</h1>
+  <p class="meta">2025 International Internship Pilot Program (IIPP) in Taiwan · Research Center on AI and Sustainable Development, National Chung Cheng University, Chiayi · supervised by Prof. Pao-Ann Hsiung (Department of Computer Science and Information Engineering) · July–September 2025</p>
+  <ul class="labels"><li><span class="label done">Completed</span></li><li><span class="label">Research internship</span></li><li><span class="label">Report figures</span></li></ul>
+</div>
+
+<section aria-labelledby="question">
+  <h2 id="question">Question and motivation</h2>
+  <p>The lab was developing a system to detect littering in footage from public-space cameras. The objects are very small and often blurry, and a cigarette being thrown away is also moving fast. Earlier pipelines in the project, built by previous interns, had struggled with these cases. My question was whether a transformer-based real-time detector could find such objects more reliably.</p>
+</section>
+
+<section aria-labelledby="role">
+  <h2 id="role">My contribution</h2>
+  <ul>
+    <li>I fine-tuned RF-DETR, a real-time detector from the DETR (detection transformer) family, in PyTorch for two tasks: littering and cigarette discarding. For cigarettes, I compared the base and large variants.</li>
+    <li>For the littering task, I combined frames from the project's camera footage with the public TACO litter dataset, to give the detector more examples of objects at different scales.</li>
+    <li>I evaluated both detectors on held-out test videos and wrote the internship's final report.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="method">
+  <h2 id="method">Data and method</h2>
+  <ul>
+    <li><strong>Littering.</strong> 4,436 training and 1,169 validation images (project frames plus TACO), and 36 held-out test videos.</li>
+    <li><strong>Cigarettes.</strong> 2,500 training and validation images, and 9 held-out test videos.</li>
+    <li><strong>Metrics.</strong> Mean average precision at an overlap threshold of 0.5 (mAP@50) on images, and the share of test videos in which the littering or discarding event was detected.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="results">
+  <h2 id="results">Reported results</h2>
+  <div class="table-wrap">
+    <table>
+      <caption>Figures as stated in the internship report</caption>
+      <thead><tr><th scope="col">Task</th><th scope="col">Detector (RF-DETR)</th><th scope="col">Events detected in test videos</th><th scope="col">Earlier pipeline in the project</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Littering</th><td>Test mAP@50 0.675</td><td>32 of 36 (88.9 %)</td><td>YOLO with sliced inference (SAHI): 46.7 %</td></tr>
+        <tr><th scope="row">Cigarettes</th><td>Best validation mAP@50 0.40 (large model)</td><td>7 of 9 (77.8 %)</td><td>TrackNetV3: about 21 %</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">
+    <p><strong>How to read these figures.</strong> They are the values stated in my report and have not been re-evaluated independently. The report does not define a successful event detection formally, and a saved notebook evaluation of the littering test images gives mAP@50 0.75 rather than 0.675. The cigarette figure is a validation score. The earlier pipelines were built by previous interns with different methods and training data, and the report gives their results as an "accuracy" without defining it, so the comparison is indicative, not like-for-like.</p>
+  </div>
+</section>
+
+<section aria-labelledby="limits">
+  <h2 id="limits">Limitations</h2>
+  <ul>
+    <li>Small evaluation samples: 36 and 9 test videos.</li>
+    <li>A gap between the training and target domains: TACO mostly shows litter lying still, whereas the target events involve objects in motion.</li>
+    <li>Extremely small or occluded objects were still missed.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="status">
+  <h2 id="status">Status and materials</h2>
+  <p>Completed in September 2025. The camera footage and evaluation videos are confidential to the project and are not shared.</p>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="inner">
+    <p>© 2026 Truong Manh Nguyen · Updated December 2026 · Static site; no cookies or tracking.</p>
+    <ul>
+      <li><a href="mailto:manhtruongatm@gmail.com">Email</a></li>
+      <li><a href="https://github.com/Truong-Manh-Nguyen" rel="me noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/truong-nguyen-manh/" rel="me noopener">LinkedIn</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

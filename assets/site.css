@@ -203,3 +203,12 @@ footer ul { list-style: none; padding: 0; margin: 0; display: flex; gap: 1rem; f
   section + section { margin-top: 1rem; padding-top: 1rem; }
   .project .figure-grid img { max-height: 14rem; }
 }
+
+/* Justified body text on project and research pages (hyphenation relies on lang="en-GB") */
+@media screen and (min-width: 40.01rem) {
+  .project > p,
+  .prose.justified section p:not(.small):not(.meta):not(.eyebrow) {
+    text-align: justify; text-justify: inter-word;
+    -webkit-hyphens: auto; hyphens: auto; overflow-wrap: break-word;
+  }
+}

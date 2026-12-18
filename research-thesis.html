@@ -32,7 +32,7 @@
 </header>
 
 <main id="main">
-<div class="prose">
+<div class="prose justified">
 
 <div class="page-head">
   <p class="eyebrow"><a href="research.html">Research</a> · Master's thesis</p>
@@ -45,7 +45,7 @@
 <dl class="facts">
   <dt>Question</dt><dd>How much does each kind of information add to a default-prediction model once the others are already in it?</dd>
   <dt>Data</dt><dd>LendingClub (United States) and Bondora (Estonia, Finland, Spain and Slovakia) peer-to-peer loans</dd>
-  <dt>Methods</dt><dd>Gradient-boosting benchmarks (XGBoost, LightGBM); XGBoost retrained with and without each information family; permutation-based reliance; paired bootstrap intervals; graph neural networks in progress</dd>
+  <dt>Methods</dt><dd>Gradient-boosting benchmarks (XGBoost, LightGBM); XGBoost retrained with and without each information family; permutation-based reliance; paired bootstrap intervals; GraphSAGE compared with a feature-only neural network</dd>
   <dt>Supervision</dt><dd>Prof. Stefan Thalmann (University of Graz); co-supervised by Prof. Davide Bacciu (University of Pisa) and Tong Li (University of Graz)</dd>
   <dt>My role</dt><dd>Individual project</dd>
 </dl>
@@ -90,17 +90,17 @@
     <li><strong>Information-family refits.</strong> XGBoost with native categorical inputs was retrained and retuned, with the same ten random hyperparameter candidates, on four sets of families per dataset: all families, all without P, all without B (LendingClub) or H (Bondora), and core fields only. All four were evaluated on the same Test loans.</li>
     <li><strong>Reliance.</strong> For the refit model with all families, each tested group of columns (P; B or H; and both together) was permuted together on the Development folds (5 folds × 20 permutations) and the drop in performance was recorded.</li>
     <li><strong>Metric.</strong> Average precision (AP), which summarises how well a model ranks defaulted loans above repaid ones. It is always reported next to the default rate, which is the AP expected from a ranking with no skill.</li>
-    <li><strong>Uncertainty.</strong> Paired percentile bootstrap intervals (2,000 replicates) for every Test AP and every difference between models. LendingClub resamples loans; Bondora resamples borrowers with all their loans, because one borrower can hold several. The intervals are nominal 95 % intervals, not adjusted for multiple comparisons.</li>
+    <li><strong>Uncertainty.</strong> Paired percentile bootstrap intervals (2,000 replicates) for every Test AP and every difference between models. LendingClub resamples loans; Bondora resamples borrowers with all their loans, because one borrower can hold several. The intervals are nominal 95% intervals, not adjusted for multiple comparisons.</li>
   </ul>
-  <p>An independent audit recomputed every published Test value from the saved predictions before the results were accepted in internal review in November 2026. The permutation-reliance values were not part of that recomputation.</p>
+  <p>An independent audit recomputed every reported Test value from the saved predictions before the results were accepted in internal review in November 2026. The permutation-reliance values were not part of that recomputation.</p>
 </section>
 
 <section aria-labelledby="results">
   <h2 id="results">Main results</h2>
-  <p class="small">Test results verified in internal review, November 2026. Values are Test AP or differences in Test AP, with nominal 95 % paired bootstrap intervals in brackets.</p>
+  <p class="small">Test results verified in internal review, November 2026. Values are Test AP or differences in Test AP, with nominal 95% paired bootstrap intervals in brackets.</p>
 
   <h3>Tuning and model choice made little difference</h3>
-  <p>Tuning under the declared budget improved Test AP by about 0.002–0.003 on LendingClub and 0.003–0.008 on Bondora. The best LendingClub benchmark, LightGBM with one-hot encoding, reached a Test AP of 0.4294 [0.4234, 0.4357] against a default rate of 0.1989. On LendingClub, changing only the library or only the encoding moved Test AP by at most 0.003, and the four tuned arms spanned 0.4247–0.4294. On Bondora, where 58.8 % of Test loans defaulted, the four tuned arms reached 0.8184–0.8205 and could not be told apart on Test.</p>
+  <p>Tuning under the declared budget improved Test AP by about 0.002–0.003 on LendingClub and 0.003–0.008 on Bondora. The best LendingClub benchmark, LightGBM with one-hot encoding, reached a Test AP of 0.4294 [0.4234, 0.4357] against a default rate of 0.1989. On LendingClub, changing only the library or only the encoding moved Test AP by at most 0.003, and the four tuned arms spanned 0.4247–0.4294. On Bondora, where 58.8% of Test loans defaulted, the four tuned arms reached 0.8184–0.8205 and could not be distinguished on Test.</p>
 
   <h3>Bureau-tagged and platform fields overlap on LendingClub</h3>
   <p>These and the following results come from the XGBoost refits. Adding the bureau-tagged fields to the core application fields raised Test AP by 0.0701 [0.0662, 0.0743]. Adding the platform's fields to the core fields raised it by 0.0429 [0.0398, 0.0462], but by only 0.0041 [0.0023, 0.0058] once the bureau-tagged fields were present, while the bureau-tagged fields still added 0.0312 [0.0284, 0.0342] when the platform's fields were already in the model. LendingClub's grades and interest rates are partly derived from bureau data, so this pattern is consistent with overlapping predictive signal; it does not show one source substituting for the other.</p>
@@ -112,7 +112,7 @@
     <div class="chart" tabindex="0" role="region" aria-label="Figure 1, scrollable">
       <svg viewBox="0 0 730 335" role="img" aria-labelledby="fig1-title fig1-desc" xmlns="http://www.w3.org/2000/svg">
         <title id="fig1-title">Change in Test average precision when one information family is added</title>
-        <desc id="fig1-desc">Two panels, with nominal 95 % intervals in brackets. LendingClub: bureau-tagged fields added to core fields +0.0701 [0.0662, 0.0743]; platform fields added to core fields +0.0429 [0.0398, 0.0462]; bureau-tagged fields added to core plus platform +0.0312 [0.0284, 0.0342]; platform fields added to core plus bureau-tagged +0.0041 [0.0023, 0.0058]. Bondora: borrowing history added to core fields +0.0125 [0.0083, 0.0166]; platform outputs added to core fields +0.0097 [0.0042, 0.0150]; history added to core plus platform +0.0061 [0.0020, 0.0100]; platform outputs added to core plus history +0.0034 [−0.0017, 0.0083], the only interval that includes zero. The same values are given in the table below the figure.</desc>
+        <desc id="fig1-desc">Two panels, with nominal 95% intervals in brackets. LendingClub: bureau-tagged fields added to core fields +0.0701 [0.0662, 0.0743]; platform fields added to core fields +0.0429 [0.0398, 0.0462]; bureau-tagged fields added to core plus platform +0.0312 [0.0284, 0.0342]; platform fields added to core plus bureau-tagged +0.0041 [0.0023, 0.0058]. Bondora: borrowing history added to core fields +0.0125 [0.0083, 0.0166]; platform outputs added to core fields +0.0097 [0.0042, 0.0150]; history added to core plus platform +0.0061 [0.0020, 0.0100]; platform outputs added to core plus history +0.0034 [−0.0017, 0.0083], the only interval that includes zero. The same values are given in the table below the figure.</desc>
         <!-- LendingClub panel: x = 230 + v * 4250 -->
         <text class="panel-title" x="8" y="22">LendingClub (default rate 0.199)</text>
         <line class="grid" x1="230" y1="34" x2="230" y2="138"/><line class="grid" x1="315" y1="34" x2="315" y2="138"/><line class="grid" x1="400" y1="34" x2="400" y2="138"/><line class="grid" x1="485" y1="34" x2="485" y2="138"/><line class="grid" x1="570" y1="34" x2="570" y2="138"/>
@@ -158,14 +158,14 @@
           <text class="value" x="580" y="298">+0.0034 [−0.0017, 0.0083]</text></g>
       </svg>
     </div>
-    <figcaption><strong>Figure 1.</strong> Change in Test average precision when one information family is added to a native-categorical XGBoost model that is retrained and retuned under the same budget, with nominal 95 % paired bootstrap intervals (borrower-clustered for Bondora). C: core application fields; B: bureau-tagged fields; P: platform-generated or platform-recorded fields; H: fields tagged as earlier borrowing history on the platform. The panels use different scales. The open circle marks the only interval that includes zero.</figcaption>
+    <figcaption><strong>Figure 1.</strong> Change in Test average precision when one information family is added to a native-categorical XGBoost model that is retrained and retuned under the same budget, with nominal 95% paired bootstrap intervals (borrower-clustered for Bondora). C: core application fields; B: bureau-tagged fields; P: platform-generated or platform-recorded fields; H: fields tagged as earlier borrowing history on the platform. The panels use different scales. The open circle marks the only interval that includes zero.</figcaption>
   </figure>
 
   <details>
     <summary>Figure 1 as a table</summary>
     <div class="table-wrap">
       <table>
-        <caption>Change in Test AP when one family is added (nominal 95 % paired bootstrap interval)</caption>
+        <caption>Change in Test AP when one family is added (nominal 95% paired bootstrap interval)</caption>
         <thead><tr><th scope="col">Dataset</th><th scope="col">Family added</th><th scope="col">To</th><th scope="col" class="num">Change in Test AP</th><th scope="col" class="num">Interval</th></tr></thead>
         <tbody>
           <tr><th scope="row">LendingClub</th><td>B</td><td>C</td><td class="num">+0.0701</td><td class="num">[0.0662, 0.0743]</td></tr>
@@ -183,12 +183,14 @@
 
   <h3>Permutation reliance exceeded the refit loss in these benchmarks</h3>
   <p>For each group of fields I tested, permuting its columns in the full model cost more AP on the Development folds than removing the group and retuning. On LendingClub, for example, permuting the platform columns reduced Development AP by 0.0543, while retraining without them cost 0.0037 on the Development folds (0.0041 on Test). The gap is consistent with the remaining fields carrying overlapping predictive information, but it does not identify a substitution mechanism. A large reliance score describes how a particular fitted model uses a group of fields; it does not show that the information is irreplaceable.</p>
+
+  <h3>GraphSAGE showed no clear gain over a feature-only network on Bondora</h3>
+  <p>To test whether linking similar loans in a graph helps prediction, I compared GraphSAGE with a feature-only neural network and with a control graph in which each loan's neighbours are chosen at random. GraphSAGE reached an AP of 0.796, against 0.793 for the feature-only network, and the interval for the difference included zero. Tree ensembles performed best (about 0.82). This comparison was not part of the November 2026 internal review.</p>
 </section>
 
 <section aria-labelledby="progress">
   <h2 id="progress">Work in progress</h2>
   <ul>
-    <li><strong>Graph models.</strong> I am testing whether linking similar loans in a graph helps prediction. GraphSAGE models have been compared on the Development folds with a feature-only neural network and with a control graph in which each loan's neighbours are chosen at random. These Development results have not yet passed review, and the held-out Test evaluation has not been run, so no graph-model results are reported here.</li>
     <li><strong>Explanation methods.</strong> An earlier exploratory comparison of two graph explanation methods (GNNExplainer and PGExplainer) used a previous version of the pipeline. It has not been repeated under the current protocol, and its results are not reported.</li>
   </ul>
 </section>
@@ -206,8 +208,8 @@
 
 <section aria-labelledby="status">
   <h2 id="status">Status</h2>
-  <p>Data preparation, the gradient-boosting benchmarks and the information-family analysis are complete; their Test results were verified and accepted in internal review in November 2026. The graph-model experiments are in progress, and the thesis has not yet been submitted.</p>
-  <p class="small">Earlier versions of this website reported exploratory results from a previous pipeline, for example a LightGBM Test AP of 0.430 and a permutation-based reliance share of 21–26 %. The results above replace them.</p>
+  <p>Data preparation, the gradient-boosting benchmarks and the information-family analysis are complete; their Test results were verified and accepted in internal review in November 2026. The GraphSAGE comparison on Bondora has been run but was not part of that review. The thesis has not yet been submitted.</p>
+  <p class="small">Earlier versions of this website reported exploratory results from a previous pipeline, for example a LightGBM Test AP of 0.430 and a permutation-based reliance share of 21–26%. The results above replace them.</p>
 </section>
 
 <section aria-labelledby="terms">

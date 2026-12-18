@@ -35,7 +35,7 @@
 
 <div class="page-head">
   <h1>Research</h1>
-  <p>My research asks how machine-learning systems use the information they are given, how their behaviour can be evaluated and explained, and how people understand and act on what these systems produce. So far, I have approached this from three directions, with different methods: model evaluation on large loan datasets, qualitative interviews, and survey research.</p>
+  <p>My research asks how machine-learning systems use the information they are given, how their behaviour can be evaluated and explained, and how people understand and act on what these systems produce. So far, I have approached this from three directions, with different methods: model evaluation on large loan datasets, qualitative interviews and survey research.</p>
 </div>
 
 <section aria-labelledby="areas">
@@ -45,7 +45,7 @@
       <p class="card-kicker">Area A</p>
       <h3>Machine-learning evaluation and explainability</h3>
       <p>When does an extra source of information really improve a model, and how should the gain be measured so that it holds up on held-out data? How do measures of what a model relies on differ from measures of what it needs?</p>
-      <p class="small">Evidence: <a href="research-thesis.html">Master's thesis</a> (Test results verified in internal review; graph models in progress) · <a href="research-taiwan.html">internship in Taiwan</a> · <a href="projects.html#ml-xai">course projects</a></p>
+      <p class="small">Evidence: <a href="research-thesis.html">Master's thesis</a> (boosting and information-family results verified in internal review) · <a href="research-taiwan.html">internship in Taiwan</a> · <a href="projects.html#ml-xai">course projects</a></p>
     </div>
     <div class="card">
       <p class="card-kicker">Area B</p>
@@ -69,13 +69,13 @@
       <h3><a href="research-thesis.html">The incremental value of information sources in default prediction</a></h3>
       <p class="meta">Master's thesis · University of Pisa · 2026–present</p>
       <ul class="labels"><li><span class="label progress">In progress</span></li><li><span class="label">Individual</span></li></ul>
-      <p>On LendingClub and Bondora loans, I retrain native-categorical XGBoost models with and without credit-bureau, platform and borrowing-history fields and score the differences on held-out Test data under a frozen protocol, with paired bootstrap intervals. On Bondora, where 58.8 % of Test loans defaulted, a borrower's earlier history on the platform raised Test average precision (AP) by 0.0125 [0.0083, 0.0166], and still by 0.0061 [0.0020, 0.0100] when the platform's stored risk outputs were included (nominal 95 % intervals, resampling borrowers; predictive, not causal).</p>
+      <p>On LendingClub and Bondora loans, I retrain native-categorical XGBoost models with and without credit-bureau, platform and borrowing-history fields and score the differences once on a held-out test set under a frozen protocol, with paired bootstrap intervals; the same test splits had been used in earlier exploratory work. On Bondora, where 58.8% of test loans defaulted, a borrower's earlier history on the platform raised test average precision (AP) by 0.0125 [0.0083, 0.0166], and still by 0.0061 [0.0020, 0.0100] when the platform's stored risk outputs were included (nominal 95% intervals, resampling borrowers; predictive, not causal). In a separate comparison, GraphSAGE showed no clear gain over a feature-only network.</p>
     </li>
     <li>
       <h3><a href="research-graz.html">How international students use AI to write university emails</a></h3>
-      <p class="meta">Case Studies Business Analytics · University of Graz · March–June 2026</p>
+      <p class="meta">Case Studies in Business Analytics · University of Graz · March–June 2026</p>
       <ul class="labels"><li><span class="label done">Completed</span></li><li><span class="label team">Course project, team of four</span></li></ul>
-      <p>A qualitative study based on 13 semi-structured interviews. I drafted the team's interview guide; as master coder, I coded three interviews (109 segments) and ran the cross-case analysis in MAXQDA.</p>
+      <p>A qualitative study based on 13 semi-structured interviews. I led the team and designed the interview guide; as master coder, I coded three interviews (109 segments) and ran the cross-case analysis in MAXQDA.</p>
     </li>
     <li>
       <h3><a href="research-taiwan.html">Small-object detection for anti-littering monitoring</a></h3>
@@ -87,7 +87,7 @@
       <h3><a href="research-undergraduate.html">Technology adoption and consumer decisions</a></h3>
       <p class="meta">Undergraduate research · National Economics University, Hanoi · 2020–2022</p>
       <ul class="labels"><li><span class="label done">Published (in Vietnamese)</span></li><li><span class="label team">Team, second author</span></li></ul>
-      <p>Survey research with structural equation modelling on cryptocurrency adoption in Vietnam.</p>
+      <p>Two surveys: cryptocurrency adoption in Vietnam, analysed with structural equation modelling, and intentions to order food online in Hanoi.</p>
     </li>
   </ul>
 </section>
@@ -95,7 +95,7 @@
 <section aria-labelledby="next">
   <h2 id="next">Questions I want to pursue</h2>
   <div class="prose">
-    <p>These are directions for future research, not work I have done.</p>
+    <p>These are directions for future research.</p>
     <ul>
       <li><strong>Information value that holds up.</strong> How can we tell, before a system is deployed, whether an additional source of information is worth collecting, and how should that be tested so that the answer survives a held-out or later evaluation?</li>
       <li><strong>What AI systems receive from people.</strong> How do people judge and correct output from language-based AI systems, and when should a system ask, explain or defer instead of acting? I am particularly interested in spoken interaction. My experience there so far is limited to using speech-recognition tools for research transcription.</li>

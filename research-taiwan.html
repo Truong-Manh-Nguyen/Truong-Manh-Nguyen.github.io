@@ -32,7 +32,7 @@
 </header>
 
 <main id="main">
-<div class="prose">
+<div class="prose justified">
 
 <div class="page-head">
   <p class="eyebrow"><a href="research.html">Research</a> · Research internship</p>
@@ -49,7 +49,7 @@
 <section aria-labelledby="role">
   <h2 id="role">My contribution</h2>
   <ul>
-    <li>I fine-tuned RF-DETR, a real-time detector from the DETR (detection transformer) family, in PyTorch for two tasks: littering and cigarette discarding. For cigarettes, I compared the base and large variants.</li>
+    <li>I fine-tuned RF-DETR, a real-time detector from the DETR (detection transformer) family, in PyTorch for two tasks: littering and cigarette discarding. I compared it with YOLOv9 and YOLOv11 and, for cigarettes, compared the base and large variants.</li>
     <li>For the littering task, I combined frames from the project's camera footage with the public TACO litter dataset, to give the detector more examples of objects at different scales.</li>
     <li>I evaluated both detectors on held-out test videos and wrote the internship's final report.</li>
   </ul>
@@ -60,7 +60,7 @@
   <ul>
     <li><strong>Littering.</strong> 4,436 training and 1,169 validation images (project frames plus TACO), and 36 held-out test videos.</li>
     <li><strong>Cigarettes.</strong> 2,500 training and validation images, and 9 held-out test videos.</li>
-    <li><strong>Metrics.</strong> Mean average precision at an overlap threshold of 0.5 (mAP@50) on images, and the share of test videos in which the littering or discarding event was detected.</li>
+    <li><strong>Metrics.</strong> Mean average precision on images at an overlap threshold of 0.5 (mAP@50), and the share of test videos in which the littering or discarding event was detected.</li>
   </ul>
 </section>
 
@@ -68,16 +68,16 @@
   <h2 id="results">Reported results</h2>
   <div class="table-wrap">
     <table>
-      <caption>Figures as stated in the internship report</caption>
+      <caption>Figures from the internship report</caption>
       <thead><tr><th scope="col">Task</th><th scope="col">Detector (RF-DETR)</th><th scope="col">Test videos with a successful detection, as stated in the report</th><th scope="col">Earlier pipeline in the project (reported "accuracy", undefined; not comparable)</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Littering</th><td>Test mAP@50 0.675</td><td>32 of 36 (88.9 %)</td><td>YOLO with sliced inference (SAHI): 46.7 %</td></tr>
-        <tr><th scope="row">Cigarettes</th><td>Best validation mAP@50 0.40 (large model)</td><td>7 of 9 (77.8 %)</td><td>TrackNetV3: about 21 %</td></tr>
+        <tr><th scope="row">Littering</th><td>Test mAP@50 0.675</td><td>32 of 36 (88.9%)</td><td>YOLO with sliced inference (SAHI): 46.7%</td></tr>
+        <tr><th scope="row">Cigarettes</th><td>Best validation mAP@50 0.40 (large model)</td><td>7 of 9 (77.8%)</td><td>TrackNetV3: about 21%</td></tr>
       </tbody>
     </table>
   </div>
   <div class="note">
-    <p><strong>How to read these figures.</strong> They are the values stated in my report and have not been re-evaluated independently. The report does not define a successful event detection formally, and a saved notebook evaluation of the littering test images gives mAP@50 0.75 rather than 0.675. The cigarette figure is a validation score, and the saved training curve rises above the 0.40 stated in the report. Each test video is counted as one unit. The earlier pipelines were built by previous interns with different methods and training data, and the report gives their results as an "accuracy" without defining it, so the comparison is indicative, not like-for-like.</p>
+    <p><strong>How to read these figures.</strong> They have not been re-evaluated independently. For littering, a saved notebook evaluation of the same test images gives an mAP@50 of 0.75, not the 0.675 in my report. I did not define a successful event detection formally in the report. The cigarette figure is a validation score, and the saved training curve rises above the 0.40 I stated in the report. Each test video is counted as one unit. The earlier pipelines were built by previous interns with different methods and training data, and the report gives their results as an "accuracy" without defining it, so the comparison is indicative, not like-for-like.</p>
   </div>
 </section>
 
@@ -92,7 +92,7 @@
 
 <section aria-labelledby="status">
   <h2 id="status">Status and materials</h2>
-  <p>Completed in September 2025. The camera footage and evaluation videos are confidential to the project and are not shared.</p>
+  <p>Completed in September 2025. The camera footage and evaluation videos are confidential and are not shared.</p>
 </section>
 
 </div>

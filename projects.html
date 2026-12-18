@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects — Truong Manh Nguyen</title>
-<meta name="description" content="Selected team course projects from the MSc in Data Science and Business Informatics (University of Pisa): model selection, imbalanced learning and SHAP, topic modelling with BERTopic, and a decision-support system.">
+<meta name="description" content="Selected team course projects from the MSc in Data Science and Business Informatics (University of Pisa) and an Erasmus+ exchange in Graz: model selection, imbalanced learning and SHAP, topic modelling with BERTopic, a decision-support system and a spatial analysis of green-space access.">
 <link rel="canonical" href="https://truong-manh-nguyen.github.io/projects.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Projects — Truong Manh Nguyen">
-<meta property="og:description" content="Team course projects in machine learning, explainability, text analysis and decision support.">
+<meta property="og:description" content="Team course projects in machine learning, explainability, text analysis, decision support and spatial analysis.">
 <meta property="og:url" content="https://truong-manh-nguyen.github.io/projects.html">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="assets/site.css">
@@ -35,7 +35,7 @@
 
 <div class="page-head">
   <h1>Projects</h1>
-  <p>Team projects from my MSc in Data Science and Business Informatics at the University of Pisa. They are coursework, not independent research, and each one was a team effort. The figures come from the teams' reports and notebooks and have not been reproduced separately.</p>
+  <p>Team projects from my MSc in Data Science and Business Informatics at the University of Pisa and my Erasmus+ exchange in Graz. All are coursework. The figures come from the teams' reports and notebooks.</p>
 </div>
 
 <section id="ml-xai" aria-labelledby="g1">
@@ -134,6 +134,29 @@
       <figure>
         <a class="zoom" href="assets/img/dss-dashboard.webp"><img src="assets/img/dss-dashboard.webp" width="1200" height="679" loading="lazy" alt="Power BI dashboard with six panels: total streams by region, by day of the week, by season, by lyrics category and by week of the year, and the count of published songs by artist age range, each split by lyrics category."><span class="visually-hidden"> (open full-size image)</span></a>
         <figcaption>Power BI dashboard from the team report (course dataset, descriptive).</figcaption>
+      </figure>
+    </div>
+  </article>
+</section>
+
+<section id="spatial-analysis" aria-labelledby="g4">
+  <h2 id="g4">Spatial data analysis</h2>
+
+  <article class="project" id="spatial" aria-labelledby="p-spatial">
+    <h3 id="p-spatial">Who lives within walking distance of public green space in Vienna?</h3>
+    <ul class="labels"><li><span class="label team">Team of four</span></li><li><span class="label">Spatial Analysis, University of Graz · 2026</span></li></ul>
+    <p><strong>Problem.</strong> How evenly is walking-distance access to public green space spread across Vienna, and how far does the answer depend on the distance threshold, the definition of green space and the size of the spatial units?</p>
+    <p><strong>My contribution.</strong> I wrote the team's R analysis pipeline, from scripted data download to the access measures and the spatial statistics, and drafted the methodology and the spatial-statistics results. My teammates reviewed the literature, carried out a preparatory spatial-autocorrelation analysis of the sub-districts and drafted the other chapters.</p>
+    <p><strong>Methods.</strong> Open data from the City of Vienna (1,936 green-space polygons, of which 1,001 cover at least 0.5 ha) combined with a 100 m population grid (GHSL 2025). Access is the share of residents within 300 m or 500 m of a green space of at least 0.5 ha, computed for 23 districts and 250 statistical sub-districts. Global Moran's I and local indicators of spatial association (LISA), with 9,999 permutations, test whether similar values cluster.</p>
+    <p><strong>Outcome and limits.</strong> At 500 m, access looks almost universal (district mean 96.8%); at 300 m, the mean falls to 78.9% and districts range from 49.8% to 95.8%, with the lowest values in the dense inner west. Counting formal parks alone, the 300 m mean is 72.3%. Access at 300 m is spatially clustered at both scales (Moran's I = 0.229, p = 0.041 for districts; 0.250, p &lt; 0.001 for sub-districts). Distances are straight lines that ignore barriers such as the Danube, the population grid is modelled, and the local tests are not corrected for multiple testing.</p>
+    <div class="figure-grid">
+      <figure>
+        <a class="zoom" href="assets/img/spatial-access-thresholds.webp"><img src="assets/img/spatial-access-thresholds.webp" width="1600" height="800" loading="lazy" alt="Two maps of Vienna's 23 districts showing the share of residents near a public green space of at least 0.5 hectares. Within 500 metres, districts range from 88.4 to 100 per cent; within 300 metres, from 49.8 to 95.8 per cent, with the lowest shares in the inner-western districts."><span class="visually-hidden"> (open full-size image)</span></a>
+        <figcaption>Share of district residents within 500 m (left) and 300 m (right) of a public green space. Each map has its own colour scale, so shades cannot be compared between them.</figcaption>
+      </figure>
+      <figure>
+        <a class="zoom" href="assets/img/spatial-lisa-clusters.webp"><img src="assets/img/spatial-lisa-clusters.webp" width="1400" height="1120" loading="lazy" alt="Map of Vienna's 250 statistical sub-districts by LISA cluster type: a low-low cluster in the inner west, high-high clusters in the north-west, along the Danube and in the south, and most other sub-districts not significant."><span class="visually-hidden"> (open full-size image)</span></a>
+        <figcaption>Clusters of high and low 300 m access across 250 sub-districts (LISA, p &lt; 0.05, not corrected for multiple testing).</figcaption>
       </figure>
     </div>
   </article>

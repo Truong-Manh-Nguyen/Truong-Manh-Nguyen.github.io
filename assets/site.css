@@ -208,11 +208,13 @@ footer ul { list-style: none; padding: 0; margin: 0; display: flex; gap: 1rem; f
   .project .figure-grid img { max-height: 14rem; }
 }
 
-/* Justified body text on project and research pages (hyphenation relies on lang="en-GB") */
-@media screen and (min-width: 40.01rem) {
-  .project > p,
-  .prose.justified section p:not(.small):not(.meta):not(.eyebrow) {
-    text-align: justify; text-justify: inter-word;
-    -webkit-hyphens: auto; hyphens: auto; overflow-wrap: break-word;
-  }
+/* Justified running text on every page. Headings and the contact line stay left.
+   Narrow columns also hyphenate, which relies on lang="en-GB". */
+main p, main li, main dd, main figcaption { text-align: justify; text-justify: inter-word; }
+.card p { -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 7 3 3; }
+main h1, main h2, main h3, main h4 { text-align: left; -webkit-hyphens: manual; hyphens: manual; }
+main p:has(> a[href^="mailto:"]) { text-align: left; -webkit-hyphens: manual; hyphens: manual; }
+@media (max-width: 44rem) {
+  main p, main li, main dd, main figcaption { -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 7 3 3; }
+  main .meta, main .affiliation { text-align: left; }
 }

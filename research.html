@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research — Truong Manh Nguyen</title>
-<meta name="description" content="Research by Truong Manh Nguyen: machine-learning evaluation and explainability, human–AI interaction and AI-mediated communication, and information in digital-finance decisions.">
+<meta name="description" content="Research by Truong Manh Nguyen: machine-learning evaluation and explainability, human–AI interaction and AI-mediated communication, and information in financial and market decisions.">
 <link rel="canonical" href="https://truong-manh-nguyen.github.io/research.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Research — Truong Manh Nguyen">
-<meta property="og:description" content="Machine-learning evaluation, human–AI interaction and information in digital-finance decisions.">
+<meta property="og:description" content="Machine-learning evaluation, human–AI interaction and information in financial and market decisions.">
 <meta property="og:url" content="https://truong-manh-nguyen.github.io/research.html">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="assets/site.css">
@@ -35,7 +35,7 @@
 
 <div class="page-head">
   <h1>Research</h1>
-  <p>My research asks how machine-learning systems use the information they are given, how their behaviour can be evaluated and explained, and how people understand and act on what these systems produce. So far, I have approached this from three directions, with different methods: model evaluation on large loan datasets, qualitative interviews and survey research.</p>
+  <p>My research asks which information AI systems use and which they lose, how to test this, and what it means for people who decide with their help. So far, I have approached this with different methods: evaluating models on loan records, recorded speech and survey answers, qualitative interviews, and survey research.</p>
 </div>
 
 <section aria-labelledby="areas">
@@ -45,19 +45,19 @@
       <p class="card-kicker">Area A</p>
       <h3>Machine-learning evaluation and explainability</h3>
       <p>When does an extra source of information really improve a model, and how should the gain be measured so that it holds up on held-out data? How do measures of what a model relies on differ from measures of what it needs?</p>
-      <p class="small">Evidence: <a href="research-thesis.html">Master's thesis</a> (boosting and information-family results verified in internal review) · <a href="research-taiwan.html">internship in Taiwan</a> · <a href="projects.html#ml-xai">course projects</a></p>
+      <p class="small">Evidence: <a href="research-thesis.html">Master's thesis</a> (boosting and information-family results recomputed and checked) · <a href="research-taiwan.html">internship in Taiwan</a> · <a href="projects.html#ml-xai">course projects</a></p>
     </div>
     <div class="card">
       <p class="card-kicker">Area B</p>
       <h3>Human–AI interaction and AI-mediated communication</h3>
       <p>How do people judge, revise and come to rely on what AI systems write for them? What does an AI system receive from a person, and what does it miss, before it acts?</p>
-      <p class="small">Evidence: <a href="research-graz.html">interview study at Graz</a> · <a href="projects.html#sci">topic modelling project</a></p>
+      <p class="small">Evidence: <a href="research-graz.html">interview study at Graz</a> · <a href="research-filled-pauses.html">speech recognition and filled pauses</a> · <a href="projects.html#sci">topic modelling project</a></p>
     </div>
     <div class="card">
       <p class="card-kicker">Area C</p>
-      <h3>Information and decisions in digital finance</h3>
-      <p>Which information do lending models draw on: credit bureaus, platforms or a borrower's own history? How do people decide whether to adopt new financial technology?</p>
-      <p class="small">Evidence: <a href="research-thesis.html">Master's thesis</a> · <a href="research-undergraduate.html">undergraduate research</a></p>
+      <h3>Information and decisions in finance and markets</h3>
+      <p>Which information do lending models draw on: credit bureaus, platforms or a borrower's own history? What can a firm learn about demand from customers simulated by AI? How do people decide whether to adopt new financial technology?</p>
+      <p class="small">Evidence: <a href="research-thesis.html">Master's thesis</a> · <a href="research-synthetic-respondents.html">simulated survey respondents</a> · <a href="research-undergraduate.html">undergraduate research</a></p>
     </div>
   </div>
 </section>
@@ -70,6 +70,18 @@
       <p class="meta">Master's thesis · University of Pisa · 2026–present</p>
       <ul class="labels"><li><span class="label progress">In progress</span></li><li><span class="label">Individual</span></li></ul>
       <p>On LendingClub and Bondora loans, I retrain native-categorical XGBoost models with and without credit-bureau, platform and borrowing-history fields and score the differences once on a held-out test set under a frozen protocol, with paired bootstrap intervals; the same test splits had been used in earlier exploratory work. On Bondora, where 58.8% of test loans defaulted, a borrower's earlier history on the platform raised test average precision (AP) by 0.0125 [0.0083, 0.0166], and still by 0.0061 [0.0020, 0.0100] when the platform's stored risk outputs were included (nominal 95% intervals, resampling borrowers; predictive, not causal). In a separate comparison, GraphSAGE showed no clear gain over a feature-only network.</p>
+    </li>
+    <li>
+      <h3><a href="research-filled-pauses.html">Do speech recognisers miss more “um” and “uh” from non-native English speakers?</a></h3>
+      <p class="meta">Independent project on public speech data · December 2026</p>
+      <ul class="labels"><li><span class="label progress">Preprint, not peer reviewed</span></li><li><span class="label">Individual, AI-assisted</span></li></ul>
+      <p>Four speech recognisers compared on 8,323 filled pauses from 102 speakers, under a protocol locked before the main run. The primary system, Whisper with a prompt, missed 24.0% of them from 62 second-language speakers and 24.3% from 25 speakers of UK, US, Irish and South African English (difference −0.3 points, 95% interval −7.0 to 6.4). This met the preset criterion for an average gap smaller than 10 points. The other three systems were inconclusive. A study of recorded meetings by other researchers points the other way.</p>
+    </li>
+    <li>
+      <h3><a href="research-synthetic-respondents.html">Do AI-simulated respondents improve estimates from small surveys?</a></h3>
+      <p class="meta">Independent project on public survey data · December 2026</p>
+      <ul class="labels"><li><span class="label progress">Working paper, not peer reviewed</span></li><li><span class="label">Individual, AI-assisted</span></li></ul>
+      <p>Estimates of purchase intent that used answers simulated by a large language model (LLM), compared with an equally tuned statistical adjustment (shrinkage). All settings were frozen before one test on ten held-out products. Averaged over these products, shrinkage was more accurate at every sample size that passed the quality checks (5, 10 and 20 real respondents). With five respondents, its typical error was 13.0 percentage points, against 15.2 for the best LLM-assisted estimate and 21.3 for the raw average.</p>
     </li>
     <li>
       <h3><a href="research-graz.html">How international students use AI to write university emails</a></h3>
@@ -97,8 +109,8 @@
   <div class="prose">
     <p>These are directions for future research.</p>
     <ul>
-      <li><strong>Information value that holds up.</strong> How can we tell, before a system is deployed, whether an additional source of information is worth collecting, and how should that be tested so that the answer survives a held-out or later evaluation?</li>
-      <li><strong>What AI systems receive from people.</strong> How do people judge and correct output from language-based AI systems, and when should a system ask, explain or defer instead of acting? I am particularly interested in spoken interaction. My experience there so far is limited to using speech-recognition tools for research transcription.</li>
+      <li><strong>Information value that holds up.</strong> How can a lender, a firm or a founder tell whether an additional source of information, real or generated by AI, is worth using before committing resources? How should that be tested so that the answer survives a held-out or later evaluation?</li>
+      <li><strong>What AI systems receive from people.</strong> How do people judge and correct output from language-based AI systems, and when should a system ask, explain or defer instead of acting? I am particularly interested in spoken interaction. So far I have tested speech recognisers on recorded calls between people; I have not yet studied people speaking to an AI system.</li>
       <li><strong>Explanations for people affected by automated decisions.</strong> What information helps someone understand an automated financial decision and, where it is wrong, challenge it?</li>
     </ul>
   </div>

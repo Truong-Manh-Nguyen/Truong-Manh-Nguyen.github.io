@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do speech recognisers miss more “um” and “uh” from non-native speakers? — Truong Manh Nguyen</title>
+<meta name="description" content="An independent study (preprint, December 2026) of whether four speech recognisers miss more “um” and “uh” from second-language speakers of English, on 102 speakers and 8,323 filled pauses.">
+<link rel="canonical" href="https://truong-manh-nguyen.github.io/research-filled-pauses.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Do speech recognisers miss more “um” and “uh” from non-native English speakers?">
+<meta property="og:description" content="Four speech recognisers, 102 speakers and 8,323 filled pauses, with a protocol locked before the main run (preprint, December 2026).">
+<meta property="og:url" content="https://truong-manh-nguyen.github.io/research-filled-pauses.html">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="site-title" href="index.html">Truong Manh Nguyen</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="research.html" aria-current="true">Research</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="teaching.html">Teaching &amp; Mentoring</a></li>
+        <li><a href="cv.html">CV</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="prose justified">
+
+<div class="page-head">
+  <p class="eyebrow"><a href="research.html">Research</a> · Independent project</p>
+  <h1>Do speech recognisers miss more “um” and “uh” from non-native English speakers?</h1>
+  <p class="meta">Independent project on public speech data · December 2026</p>
+  <ul class="labels"><li><span class="label progress">Preprint, not peer reviewed</span></li><li><span class="label">Individual, AI-assisted</span></li></ul>
+</div>
+
+<dl class="facts">
+  <dt>Question</dt><dd>For the same filled pause (“um” or “uh”), do speech recognisers miss it more often when the speaker is not a native English speaker?</dd>
+  <dt>Data</dt><dd>EdAcc, a public corpus of unscripted video calls; 102 speakers and 8,323 filled pauses in the main set</dd>
+  <dt>Systems</dt><dd>Whisper large-v3 with and without a prompt, CrisperWhisper 2.0 and wav2vec 2.0</dd>
+  <dt>My role</dt><dd>Chose the question and the speaker groups, approved the protocol and checked 102 clips by ear</dd>
+  <dt>Materials</dt><dd><a href="https://github.com/Truong-Manh-Nguyen/whose-um-disappears/blob/main/paper/paper.pdf" rel="noopener">Paper (PDF)</a> · <a href="https://github.com/Truong-Manh-Nguyen/whose-um-disappears" rel="noopener">Code and results</a></dd>
+</dl>
+
+<section aria-labelledby="motivation">
+  <h2 id="motivation">Question and motivation</h2>
+  <p>“Um” and “uh” are called filled pauses. They can show that a speaker is undecided or is looking for a word, sometimes in a second language. Speech recognisers often leave them out. If they leave out more of them for some speakers than for others, a voice assistant that relies on hesitation could serve those speakers worse.</p>
+  <p>In the <a href="research-graz.html">interview study at Graz</a>, we did not check whether the speech recogniser had dropped such cues from our transcripts. This project examines that kind of loss on public data.</p>
+  <p>Second-language speakers could lose more filled pauses for two reasons. Recognisers might miss a given “um” more often because it carries the sounds of the speaker's first language. Or they might miss everyone's at the same rate, and second-language speakers lose more only because they use more.</p>
+</section>
+
+<section aria-labelledby="contribution">
+  <h2 id="contribution">My contribution</h2>
+  <ul>
+    <li>I proposed the direction, chose the question and set the speaker groups.</li>
+    <li>I approved the protocol, which was locked before any system was run on the main set.</li>
+    <li>I listened to 102 short clips, without seeing the transcript or the speaker's group, to check the reference transcripts.</li>
+  </ul>
+  <p>AI tools suggested the wording of the question, the secondary hypotheses and the 10-point margin described below, and I accepted them. At my request, Claude (Anthropic) made the remaining design choices, wrote the code, ran the systems and the analysis, and drafted and revised the paper.</p>
+</section>
+
+<section aria-labelledby="method">
+  <h2 id="method">Data and method</h2>
+  <ul>
+    <li><strong>Speakers.</strong> The Edinburgh International Accents of English Corpus (EdAcc) contains video calls between friends. The main comparison is between 62 speakers whose first language is not English and 25 speakers of UK, US, Irish and South African English. A third group, 15 speakers of Jamaican, Nigerian, Indian, Kenyan and Ghanaian English, was compared separately.</li>
+    <li><strong>Systems.</strong> Four published recognisers were run on the same audio. None was trained for this study. The primary system, Whisper large-v3 with a prompt that contains “um” and “uh”, was selected by a rule fixed before a pilot on ten other conversations.</li>
+    <li><strong>Measure.</strong> The miss rate is the share of filled pauses in the professional transcript that the recogniser left out or wrote as another word. The difference between the groups was calculated for “um” and for “uh”, and the two differences were averaged.</li>
+    <li><strong>Reading fixed in advance.</strong> The gap could be called smaller than 10 points only if its 90% interval lay within ±10 points, both groups' miss rates were between 20% and 80%, and the estimates for “um” and for “uh” were each within ±10 points. Intervals come from resampling whole conversations.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="findings">
+  <h2 id="findings">Findings</h2>
+  <h3>The primary system missed both groups' filled pauses at a similar rate</h3>
+  <p>Whisper with a prompt missed 24.0% of filled pauses from the 62 second-language speakers and 24.3% from the 25 speakers in the comparison group, a difference of −0.3 percentage points (95% interval −7.0 to 6.4). The 90% interval, which the protocol used for this test, runs from −5.9 to 5.2 points. The other conditions were also met, so the average gap can be called smaller than 10 points. Gaps of several points remain possible. The other three systems were inconclusive.</p>
+  <figure>
+    <div class="chart" tabindex="0" role="region" aria-label="Figure 1, scrollable">
+      <svg viewBox="0 0 730 191" role="img" aria-labelledby="fig1-title fig1-desc" xmlns="http://www.w3.org/2000/svg">
+        <title id="fig1-title">Difference in miss rate between second-language speakers and the comparison group, four speech recognisers</title>
+        <desc id="fig1-desc">Percentage points with 95% intervals; above zero means that second-language speakers' filled pauses were missed more often. Whisper large-v3, prompted (primary) −0.3 [−7.0, 6.4]; Whisper large-v3, no prompt +5.9 [−0.1, 11.8]; CrisperWhisper 2.0 −1.3 [−6.1, 3.5]; wav2vec 2.0 (telephone speech) −4.5 [−15.7, 6.8]. All four intervals include zero. The same values are given in the table below the figure.</desc>
+        <text class="panel-title" x="8" y="20">Miss rate, second-language speakers minus comparison group (percentage points)</text>
+        <text class="tick-label" x="408" y="40" text-anchor="end">← missed less often</text><text class="tick-label" x="432" y="40">missed more often →</text>
+        <rect class="band" x="340" y="48" width="160" height="117"/>
+        <line class="grid" x1="260" y1="48" x2="260" y2="165"/><line class="grid" x1="340" y1="48" x2="340" y2="165"/><line class="zero" x1="420" y1="48" x2="420" y2="165"/><line class="grid" x1="500" y1="48" x2="500" y2="165"/><line class="grid" x1="580" y1="48" x2="580" y2="165"/>
+        <text class="tick-label" x="260" y="181" text-anchor="middle">−20</text><text class="tick-label" x="340" y="181" text-anchor="middle">−10</text><text class="tick-label" x="420" y="181" text-anchor="middle">0</text><text class="tick-label" x="500" y="181" text-anchor="middle">+10</text><text class="tick-label" x="580" y="181" text-anchor="middle">+20</text>
+        <g><title>Whisper large-v3, prompted (primary): −0.3 [−7.0, 6.4] points</title>
+          <text class="row-label" x="8" y="70">Whisper large-v3, prompted (primary)</text>
+          <line class="ci" x1="363.7" y1="66" x2="471.0" y2="66"/><circle class="pt" cx="417.4" cy="66" r="5"/>
+          <text class="value" x="592" y="70">−0.3 [−7.0, 6.4]</text></g>
+        <g><title>Whisper large-v3, no prompt: +5.9 [−0.1, 11.8] points</title>
+          <text class="row-label" x="8" y="97">Whisper large-v3, no prompt</text>
+          <line class="ci" x1="419.3" y1="93" x2="514.4" y2="93"/><circle class="pt open" cx="466.9" cy="93" r="5"/>
+          <text class="value" x="592" y="97">+5.9 [−0.1, 11.8]</text></g>
+        <g><title>CrisperWhisper 2.0: −1.3 [−6.1, 3.5] points</title>
+          <text class="row-label" x="8" y="124">CrisperWhisper 2.0</text>
+          <line class="ci" x1="371.0" y1="120" x2="447.6" y2="120"/><circle class="pt open" cx="409.3" cy="120" r="5"/>
+          <text class="value" x="592" y="124">−1.3 [−6.1, 3.5]</text></g>
+        <g><title>wav2vec 2.0 (telephone speech): −4.5 [−15.7, 6.8] points</title>
+          <text class="row-label" x="8" y="151">wav2vec 2.0 (telephone speech)</text>
+          <line class="ci" x1="294.1" y1="147" x2="474.4" y2="147"/><circle class="pt open" cx="384.2" cy="147" r="5"/>
+          <text class="value" x="592" y="151">−4.5 [−15.7, 6.8]</text></g>
+      </svg>
+    </div>
+    <figcaption><strong>Figure 1.</strong> Difference in miss rate, with 95% intervals. The filled circle marks the primary system. The shaded band is the ±10-point margin. It applies only if both groups' miss rates lie between 20% and 80%, which rules out CrisperWhisper and Whisper without a prompt. The interval for wav2vec 2.0 is too wide.</figcaption>
+  </figure>
+
+  <details>
+    <summary>Figure 1 as a table, with the miss rates</summary>
+    <div class="table-wrap">
+      <table class="wrap-heads">
+        <caption>Share of filled pauses missed, average of “um” and “uh”</caption>
+        <thead><tr><th scope="col">System</th><th scope="col" class="num">Comparison group (25 speakers)</th><th scope="col" class="num">Second-language speakers (62)</th><th scope="col" class="num">Difference (points)</th><th scope="col" class="num">95% interval</th><th scope="col">Reading under the protocol</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Whisper large-v3, prompted (primary)</th><td class="num">24.3%</td><td class="num">24.0%</td><td class="num">−0.3</td><td class="num">[−7.0, 6.4]</td><td>Average gap is smaller than 10 points</td></tr>
+          <tr><th scope="row">Whisper large-v3, no prompt</th><td class="num">87.7%</td><td class="num">93.6%</td><td class="num">+5.9</td><td class="num">[−0.1, 11.8]</td><td>Inconclusive</td></tr>
+          <tr><th scope="row">CrisperWhisper 2.0</th><td class="num">13.6%</td><td class="num">12.3%</td><td class="num">−1.3</td><td class="num">[−6.1, 3.5]</td><td>Inconclusive</td></tr>
+          <tr><th scope="row">wav2vec 2.0 (telephone speech)</th><td class="num">31.1%</td><td class="num">26.7%</td><td class="num">−4.5</td><td class="num">[−15.7, 6.8]</td><td>Inconclusive</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <h3>Second-language speakers still lost more, because they said “uh” more often</h3>
+  <p>With the primary system, second-language speakers lost 0.99 filled pauses per 100 words and the comparison group 0.44. Most of the difference comes from use: second-language speakers said “uh” 2.8 times per 100 words, against 0.9, and this system misses “uh” about twice as often as “um”. The split by word was added after the results were known.</p>
+</section>
+
+<section aria-labelledby="limits">
+  <h2 id="limits">Limitations</h2>
+  <ul>
+    <li><strong>Results from other researchers point the other way.</strong> Dang and colleagues (2026) preregistered a study of recorded meetings (the AMI corpus). In their results, Whisper with a different prompt kept 7.5 percentage points fewer filled pauses of the same type from non-native speakers (95% interval 2.4 to 12.2). They mark this comparison as exploratory. Their <a href="https://zenodo.org/records/24483975" rel="noopener">tables</a> were released in November 2026, and I found them after my analysis was finished.</li>
+    <li><strong>One system, one prompt.</strong> The main result does not extend to speech recognisers in general. The 10-point margin was a judgement made before the main run and is about 40% of the miss rate.</li>
+    <li><strong>The way the two words are combined matters.</strong> If “um” and “uh” are pooled into one count, the gap is +4.5 points (95% interval −1.1 to 10.1).</li>
+    <li><strong>The listening check is weak evidence.</strong> I heard a filled pause in 28 of the 60 clips whose transcript has one, and in 2 of the 42 clips whose transcript has none. For the 32 clips where I heard none, the check cannot show whether I or the transcript was wrong.</li>
+    <li><strong>Observational data.</strong> Recording quality, topic and speaking style also differ between speakers.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="status">
+  <h2 id="status">Status and materials</h2>
+  <p>Preprint of 24 December 2026, not peer reviewed. The repository holds the <a href="https://github.com/Truong-Manh-Nguyen/whose-um-disappears/blob/main/PROTOCOL.md" rel="noopener">locked protocol</a>, a list of everything changed after the lock, the code and the aggregate results. It contains no audio and no transcripts.</p>
+  <p class="small">Corpus: Sanabria, R., Bogoychev, N., Markl, N., Carmantini, A., Klejch, O., &amp; Bell, P. (2023). The Edinburgh International Accents of English Corpus: Towards the democratization of English ASR. <cite>ICASSP 2023</cite>. <a href="https://doi.org/10.1109/ICASSP49357.2023.10095057" rel="noopener">doi.org/10.1109/ICASSP49357.2023.10095057</a></p>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="inner">
+    <p>© 2026 Truong Manh Nguyen · Updated December 2026 · Static site; no cookies or tracking.</p>
+    <ul>
+      <li><a href="mailto:manhtruongatm@gmail.com">Email</a></li>
+      <li><a href="https://github.com/Truong-Manh-Nguyen" rel="me noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/truong-nguyen-manh/" rel="me noopener">LinkedIn</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

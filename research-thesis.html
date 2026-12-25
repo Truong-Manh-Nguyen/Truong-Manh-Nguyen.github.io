@@ -38,7 +38,7 @@
   <p class="eyebrow"><a href="research.html">Research</a> · Master's thesis</p>
   <h1>The incremental value of information sources in default prediction</h1>
   <p class="meta">MSc in Data Science and Business Informatics, University of Pisa · research partly carried out during an Erasmus+ exchange at the University of Graz · 2026–present</p>
-  <ul class="labels"><li><span class="label progress">In progress</span></li><li><span class="label">Individual research</span></li><li><span class="label done">Test results verified in internal review</span></li></ul>
+  <ul class="labels"><li><span class="label progress">In progress</span></li><li><span class="label">Individual research</span></li><li><span class="label done">Main Test results recomputed and checked</span></li></ul>
   <p class="small">Working title; the registered title may differ.</p>
 </div>
 
@@ -92,12 +92,12 @@
     <li><strong>Metric.</strong> Average precision (AP), which summarises how well a model ranks defaulted loans above repaid ones. It is always reported next to the default rate, which is the AP expected from a ranking with no skill.</li>
     <li><strong>Uncertainty.</strong> Paired percentile bootstrap intervals (2,000 replicates) for every Test AP and every difference between models. LendingClub resamples loans; Bondora resamples borrowers with all their loans, because one borrower can hold several. The intervals are nominal 95% intervals, not adjusted for multiple comparisons.</li>
   </ul>
-  <p>An independent audit recomputed every reported Test value from the saved predictions before the results were accepted in internal review in November 2026. The permutation-reliance values were not part of that recomputation.</p>
+  <p>In November 2026, a separate read-only run recomputed the benchmark and information-family Test values from the saved predictions. The permutation-reliance values and the GraphSAGE comparison were not part of that check.</p>
 </section>
 
 <section aria-labelledby="results">
   <h2 id="results">Main results</h2>
-  <p class="small">Test results verified in internal review, November 2026. Values are Test AP or differences in Test AP, with nominal 95% paired bootstrap intervals in brackets.</p>
+  <p class="small">Test results recomputed from the saved predictions, November 2026. Values are Test AP or differences in Test AP, with nominal 95% paired bootstrap intervals in brackets.</p>
 
   <h3>Tuning and model choice made little difference</h3>
   <p>Tuning under the declared budget improved Test AP by about 0.002–0.003 on LendingClub and 0.003–0.008 on Bondora. The best LendingClub benchmark, LightGBM with one-hot encoding, reached a Test AP of 0.4294 [0.4234, 0.4357] against a default rate of 0.1989. On LendingClub, changing only the library or only the encoding moved Test AP by at most 0.003, and the four tuned arms spanned 0.4247–0.4294. On Bondora, where 58.8% of Test loans defaulted, the four tuned arms reached 0.8184–0.8205 and could not be distinguished on Test.</p>
@@ -185,7 +185,7 @@
   <p>For each group of fields I tested, permuting its columns in the full model cost more AP on the Development folds than removing the group and retuning. On LendingClub, for example, permuting the platform columns reduced Development AP by 0.0543, while retraining without them cost 0.0037 on the Development folds (0.0041 on Test). The gap is consistent with the remaining fields carrying overlapping predictive information, but it does not identify a substitution mechanism. A large reliance score describes how a particular fitted model uses a group of fields; it does not show that the information is irreplaceable.</p>
 
   <h3>GraphSAGE showed no clear gain over a feature-only network on Bondora</h3>
-  <p>To test whether linking similar loans in a graph helps prediction, I compared GraphSAGE with a feature-only neural network and with a control graph in which each loan's neighbours are chosen at random. GraphSAGE reached an AP of 0.796, against 0.793 for the feature-only network, and the interval for the difference included zero. Tree ensembles performed best (about 0.82). This comparison was not part of the November 2026 internal review.</p>
+  <p>To test whether linking similar loans in a graph helps prediction, I compared GraphSAGE with a feature-only neural network and with a control graph in which each loan's neighbours are chosen at random. GraphSAGE reached an AP of 0.796, against 0.793 for the feature-only network, and the interval for the difference included zero. Tree ensembles performed best (about 0.82). This comparison was not part of the November 2026 check.</p>
 </section>
 
 <section aria-labelledby="progress">
@@ -208,7 +208,7 @@
 
 <section aria-labelledby="status">
   <h2 id="status">Status</h2>
-  <p>Data preparation, the gradient-boosting benchmarks and the information-family analysis are complete; their Test results were verified and accepted in internal review in November 2026. The GraphSAGE comparison on Bondora has been run but was not part of that review. The thesis has not yet been submitted.</p>
+  <p>Data preparation, the gradient-boosting benchmarks and the information-family analysis are complete; their Test results were recomputed from the saved predictions in November 2026. The GraphSAGE comparison on Bondora has been run but was not part of that check. The thesis has not yet been submitted.</p>
   <p class="small">Earlier versions of this website reported exploratory results from a previous pipeline, for example a LightGBM Test AP of 0.430 and a permutation-based reliance share of 21–26%. The results above replace them.</p>
 </section>
 

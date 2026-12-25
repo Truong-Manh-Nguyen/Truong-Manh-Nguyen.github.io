@@ -35,7 +35,7 @@
 
 <div class="page-head">
   <h1>Projects</h1>
-  <p>Team projects from my MSc in Data Science and Business Informatics at the University of Pisa and my Erasmus+ exchange in Graz. All are coursework. The figures come from the teams' reports and notebooks.</p>
+  <p>Team projects from my MSc in Data Science and Business Informatics at the University of Pisa and my Erasmus+ exchange in Graz. All are coursework. The figures come from the teams' reports and notebooks. My two independent projects, on <a href="research-filled-pauses.html">speech recognition</a> and on <a href="research-synthetic-respondents.html">simulated survey respondents</a>, are on the <a href="research.html">Research</a> page.</p>
 </div>
 
 <section id="ml-xai" aria-labelledby="g1">
@@ -143,9 +143,9 @@
   <h2 id="g4">Spatial data analysis</h2>
 
   <article class="project" id="spatial" aria-labelledby="p-spatial">
-    <h3 id="p-spatial">Who lives within walking distance of public green space in Vienna?</h3>
-    <ul class="labels"><li><span class="label team">Team of four</span></li><li><span class="label">Spatial Analysis, University of Graz · 2026</span></li></ul>
-    <p><strong>Problem.</strong> How evenly is walking-distance access to public green space spread across Vienna, and how far does the answer depend on the distance threshold, the definition of green space and the size of the spatial units?</p>
+    <h3 id="p-spatial">How close do Vienna residents live to public green space?</h3>
+    <ul class="labels"><li><span class="label team">Team of four</span></li><li><span class="label">Spatial Statistics and Analysis, University of Graz · 2026</span></li></ul>
+    <p><strong>Problem.</strong> How evenly is access to nearby public green space spread across Vienna, and how far does the answer depend on the distance threshold, the definition of green space and the size of the spatial units?</p>
     <p><strong>My contribution.</strong> I wrote the team's R analysis pipeline, from scripted data download to the access measures and the spatial statistics, and drafted the methodology and the spatial-statistics results. My teammates reviewed the literature, carried out a preparatory spatial-autocorrelation analysis of the sub-districts and drafted the other chapters.</p>
     <p><strong>Methods.</strong> Open data from the City of Vienna (1,936 green-space polygons, of which 1,001 cover at least 0.5 ha) combined with a 100 m population grid (GHSL 2025). Access is the share of residents within 300 m or 500 m of a green space of at least 0.5 ha, computed for 23 districts and 250 statistical sub-districts. Global Moran's I and local indicators of spatial association (LISA), with 9,999 permutations, test whether similar values cluster.</p>
     <p><strong>Outcome and limits.</strong> At 500 m, access looks almost universal (district mean 96.8%); at 300 m, the mean falls to 78.9% and districts range from 49.8% to 95.8%, with the lowest values in the dense inner west. Counting formal parks alone, the 300 m mean is 72.3%. Access at 300 m is spatially clustered at both scales (Moran's I = 0.229, p = 0.041 for districts; 0.250, p &lt; 0.001 for sub-districts). Distances are straight lines that ignore barriers such as the Danube, the population grid is modelled, and the local tests are not corrected for multiple testing.</p>

@@ -41,7 +41,7 @@
 
 <section class="cv-section" id="interests" aria-labelledby="h-int">
   <h2 id="h-int">Research interests</h2>
-  <p class="prose">Evaluation and explanation of machine-learning models; the value of information in predictive models; human–AI interaction and AI-mediated communication; data-driven decisions in digital finance.</p>
+  <p class="prose">Evaluation and explanation of machine-learning models; the value of information in predictive models; human–AI interaction, including spoken interaction, and AI-mediated communication; information and decisions in finance and markets.</p>
 </section>
 
 <section class="cv-section" id="education" aria-labelledby="h-edu">
@@ -57,7 +57,7 @@
     <p class="when">Feb–Jul 2026</p>
     <div>
       <h3>Erasmus+ exchange, University of Graz and TU Graz, Austria</h3>
-      <p>Selected for an Erasmus+ grant (20 of 70 applicants); thesis research at the University of Graz. Highest Austrian grade (1) in Statistical Modelling, Spatial Statistics and Analysis, and Business Analytics and Data Science; grade 2 in Case Studies in Business Analytics.</p>
+      <p>Selected for an Erasmus+ grant (20 of 70 applicants); thesis research at the University of Graz. Highest Austrian grade (1) in Spatial Statistics and Analysis and in Business Intelligence and Analytics; grade 2 in Case Studies in Business Analytics.</p>
     </div>
   </div>
   <div class="cv-item">
@@ -84,6 +84,28 @@
     </div>
   </div>
   <div class="cv-item">
+    <p class="when">Dec 2026</p>
+    <div>
+      <h3>Speech recognition of second-language speakers' “um” and “uh”, independent project</h3>
+      <p>Preprint, not peer reviewed. I chose the question and speaker groups, approved the protocol and checked 102 clips by ear, blind to the transcript. Claude (Anthropic) made the remaining design choices, wrote the code, ran the analysis and drafted the paper.</p>
+      <ul>
+        <li>Compared four systems (Whisper large-v3 with and without a prompt, CrisperWhisper 2.0 and wav2vec 2.0) on 8,323 filled pauses from 102 speakers in the EdAcc corpus, with a protocol locked before the main run.</li>
+        <li>Whisper with a prompt missed 24.0% for 62 second-language speakers and 24.3% for 25 speakers of UK, US, Irish and South African English (difference −0.3 points, 95% interval −7.0 to 6.4), which met the criterion set in advance for an average gap smaller than 10 points. The other three systems were inconclusive. <a class="no-print" href="research-filled-pauses.html">Details</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="cv-item">
+    <p class="when">Dec 2026</p>
+    <div>
+      <h3>Survey respondents simulated by a large language model (LLM), independent project</h3>
+      <p>Working paper, not peer reviewed. I set the question and design, approved each stage and interpreted the results. Claude Code wrote the code, ran the analyses and drafted the text under my direction.</p>
+      <ul>
+        <li>Tested whether an LLM (Qwen3-8B) improves small-sample estimates of purchase intent more than equally tuned statistical shrinkage. Settings were frozen before one test on ten held-out products.</li>
+        <li>Averaged over these products, shrinkage was more accurate than every LLM-assisted estimate at each sample size that passed preset quality checks (5, 10 and 20 real respondents). With five, its typical error was 13 percentage points, against 15 for the best LLM-assisted estimate and 21 for the raw sample mean. <a class="no-print" href="research-synthetic-respondents.html">Details</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="cv-item">
     <p class="when">Mar–Jun 2026</p>
     <div>
       <h3>Interview study of AI-assisted university email writing, University of Graz</h3>
@@ -99,7 +121,7 @@
       <h3>Research intern, National Chung Cheng University, Taiwan</h3>
       <ul>
         <li>2025 International Internship Pilot Program; Research Center on AI and Sustainable Development; supervised by Prof. Pao-Ann Hsiung.</li>
-        <li>Fine-tuned RF-DETR, a transformer-based object detector, in PyTorch to detect litter and discarded cigarettes in public-space video, and compared it with YOLOv9 and YOLOv11 (RF-DETR mAP50–95: 0.660). It detected littering in 32 of 36 test videos and cigarette disposal in 7 of 9. <a class="no-print" href="research-taiwan.html">Details</a></li>
+        <li>Fine-tuned RF-DETR, a transformer-based object detector, in PyTorch to detect litter and discarded cigarettes in public-space video, and compared it with YOLOv9 and YOLOv11 (RF-DETR mAP50–95: 0.660). It detected littering in 32 of 36 held-out test videos. A second model, fine-tuned on cigarette images, detected cigarette disposal in 7 of 9. <a class="no-print" href="research-taiwan.html">Details</a></li>
       </ul>
     </div>
   </div>
@@ -116,10 +138,16 @@
 </section>
 
 <section class="cv-section" id="publications-cv" aria-labelledby="h-pub">
-  <h2 id="h-pub">Publications (in Vietnamese)</h2>
+  <h2 id="h-pub">Publications and papers</h2>
+  <h3>Published (in Vietnamese)</h3>
   <ul class="prose">
     <li>Khúc, T. A., <strong>Nguyễn, M. T.</strong>, Nguyễn, T. A., Lê, M. H., &amp; Nguyễn, T. H. (2022). Factors affecting cryptocurrency adoption in Vietnam. In <cite>Vietnam's economy in 2021 and outlook for 2022</cite> (pp. 450–465). National Economics University Press. Also in <cite>Reshaping the financial market for economic recovery and development</cite> (2022, pp. 316–333).</li>
-    <li>Ngô, T. T. M., <strong>Nguyễn, M. T.</strong>, Nguyễn, T. H., &amp; Lê, T. H. (2021). Research on factors affecting the intention to order food online of Vietnamese consumers in Hanoi. <cite>Journal of Economics and Forecasting</cite>, No. 18 (772).</li>
+    <li>Ngô, T. T. M., <strong>Nguyễn, M. T.</strong>, Nguyễn, T. H., &amp; Lê, T. H. (2021). Factors affecting Vietnamese consumers' intention to order food online in Hanoi. <cite>Journal of Economics and Forecasting</cite>, No. 18 (772), 133–137.</li>
+  </ul>
+  <h3>Preprint and working paper (in English, not peer reviewed, AI-assisted)</h3>
+  <ul class="prose">
+    <li><strong>Nguyen, T. M.</strong> (2026). <cite>Whose “um” disappears? Filled pauses, second-language English and four speech recognisers</cite> [Preprint]. <a href="https://github.com/Truong-Manh-Nguyen/whose-um-disappears/blob/main/paper/paper.pdf" rel="noopener">PDF</a></li>
+    <li><strong>Nguyen, T. M.</strong> (2026). <cite>More customers or more of the same? A frozen, held-out test of LLM synthetic respondents for small-sample purchase-intent estimation</cite> [Working paper]. <a href="https://github.com/Truong-Manh-Nguyen/twin2k-synthetic-respondents/blob/main/paper/paper_en.md" rel="noopener">Paper</a></li>
   </ul>
 </section>
 
@@ -154,7 +182,7 @@
   <dl class="facts">
     <dt>Programming</dt><dd>Python, R, SQL, MATLAB</dd>
     <dt>Machine learning</dt><dd>scikit-learn, XGBoost, LightGBM, PyTorch, Keras; cross-validated tuning, held-out evaluation, bootstrap intervals, permutation importance, SHAP</dd>
-    <dt>Text analysis</dt><dd>BERTopic, sentence-transformers, spaCy, UMAP</dd>
+    <dt>Text and speech</dt><dd>BERTopic, sentence-transformers (models from Hugging Face), spaCy, UMAP; Whisper transcription (aTrain) and blind listening checks of transcripts</dd>
     <dt>Qualitative and survey research</dt><dd>Semi-structured interviews, thematic analysis in MAXQDA; questionnaire design, factor analysis and structural equation modelling (SPSS, AMOS)</dd>
     <dt>Data and BI</dt><dd>SQL Server (SSIS, SSAS, MDX), Power BI, R Shiny</dd>
     <dt>Languages</dt><dd>Vietnamese (native); English (MSc taught in English)</dd>

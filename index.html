@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Truong Manh Nguyen — Machine learning evaluation, human–AI interaction and data-driven decisions</title>
-<meta name="description" content="Truong Manh Nguyen, MSc student in Data Science and Business Informatics at the University of Pisa. Research on how machine-learning systems use information, how their behaviour can be evaluated and explained, and how people act on their output.">
+<meta name="description" content="Truong Manh Nguyen, MSc student in Data Science and Business Informatics at the University of Pisa. Research on what information AI systems use, what they miss, and how that affects the decisions people make with them.">
 <link rel="canonical" href="https://truong-manh-nguyen.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Truong Manh Nguyen — academic website">
-<meta property="og:description" content="How machine-learning systems use information, how their behaviour can be evaluated and explained, and how people act on their output.">
+<meta property="og:description" content="What information AI systems use, what they miss, and how that affects the decisions people make with them.">
 <meta property="og:url" content="https://truong-manh-nguyen.github.io/">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="assets/site.css">
@@ -52,8 +52,8 @@
       <li><a class="button" href="https://github.com/Truong-Manh-Nguyen" rel="me noopener">GitHub</a></li>
       <li><a class="button" href="https://www.linkedin.com/in/truong-nguyen-manh/" rel="me noopener">LinkedIn</a></li>
     </ul>
-    <p>I study how machine-learning systems use the information they are given, how their behaviour can be evaluated and explained, and how people understand and act on what these systems produce.</p>
-    <p>My Master's thesis measures what different sources of information add to default-prediction models, using about 1.34 million LendingClub and 120,545 Bondora peer-to-peer loans. During an Erasmus+ exchange at the University of Graz in 2026, I led a four-person interview study of how international students use AI tools to write university emails. Before that, I worked as a research intern in Taiwan on detecting small objects in video with a transformer-based detector. As an undergraduate in Hanoi, I co-authored survey research on technology adoption.</p>
+    <p>I study what information AI systems use, what they miss, and how that affects the decisions people make with them.</p>
+    <p>My Master's thesis measures what different sources of information add to default-prediction models, using about 1.34 million LendingClub and 120,545 Bondora peer-to-peer loans. In two independent projects in December 2026, I tested <a href="research-filled-pauses.html">whether speech recognisers miss more “um” and “uh” from non-native English speakers</a> and <a href="research-synthetic-respondents.html">whether AI-simulated survey respondents improve estimates from a few real ones</a>. During an Erasmus+ exchange at the University of Graz in 2026, I led a four-person interview study of how international students use AI tools to write university emails. Before that, I worked as a research intern in Taiwan on detecting small objects in video with a transformer-based detector. As an undergraduate in Hanoi, I co-authored survey research on technology adoption.</p>
   </div>
 </div>
 
@@ -69,17 +69,17 @@
     <div class="card">
       <p class="card-kicker">Area B</p>
       <h3>Human–AI interaction and AI-mediated communication</h3>
-      <p>How people check, revise and come to rely on what AI systems write for them. At Graz, I coded interviews and ran the cross-case analysis in a four-person qualitative study of AI-assisted university emails. Spoken interaction with AI systems is an emerging interest.</p>
-      <p class="small"><a href="research-graz.html">Interview study at Graz</a></p>
+      <p>How people check, revise and come to rely on what AI systems write for them. At Graz, I coded interviews and ran the cross-case analysis in a four-person qualitative study of AI-assisted university emails. I am also interested in what speech-based systems fail to pick up. On recorded calls, I tested whether recognisers drop more “um” and “uh” from non-native English speakers.</p>
+      <p class="small"><a href="research-graz.html">Interview study at Graz</a> · <a href="research-filled-pauses.html">Speech recognition and filled pauses</a></p>
     </div>
     <div class="card">
       <p class="card-kicker">Area C</p>
-      <h3>Information and decisions in digital finance</h3>
-      <p>What information lending decisions rest on, and what that means for the people affected. My thesis measures what stored credit-bureau, platform and borrowing-history fields add to default-prediction models on two lending platforms. My undergraduate research used structural equation modelling to study cryptocurrency adoption in Vietnam.</p>
-      <p class="small"><a href="research-thesis.html">Master's thesis</a> · <a href="research-undergraduate.html">Undergraduate research</a></p>
+      <h3>Information and decisions in finance and markets</h3>
+      <p>What information lenders and firms can rely on when they decide, and what it is worth. My thesis measures what stored credit-bureau, platform and borrowing-history fields add to default-prediction models on two lending platforms. In a smaller project, I tested whether customers simulated by AI help a firm that can survey few real ones; a simple statistical adjustment helped more. As an undergraduate, I studied cryptocurrency adoption in Vietnam with survey data.</p>
+      <p class="small"><a href="research-thesis.html">Master's thesis</a> · <a href="research-synthetic-respondents.html">Simulated survey respondents</a> · <a href="research-undergraduate.html">Undergraduate research</a></p>
     </div>
   </div>
-  <p class="prose">What links the three is information in decisions: my thesis measures what a source of information adds to a model's predictions, and the Graz study looked at how people check and revise what an AI system writes for them. <a href="research.html">More on my research</a>.</p>
+  <p class="prose"><a href="research.html">More on my research</a></p>
 </section>
 
 <section aria-labelledby="experience-title">
@@ -90,6 +90,18 @@
       <p class="meta">Master's thesis · University of Pisa · 2026–present</p>
       <ul class="labels"><li><span class="label progress">In progress</span></li><li><span class="label">Individual</span></li></ul>
       <p>Tuned gradient-boosting benchmarks and an analysis of information families on two lending datasets are complete. A comparison of GraphSAGE with a feature-only network on Bondora showed no clear gain from the graph.</p>
+    </li>
+    <li>
+      <h3><a href="research-filled-pauses.html">Do speech recognisers miss more “um” and “uh” from non-native English speakers?</a></h3>
+      <p class="meta">Independent project on public speech data · December 2026</p>
+      <ul class="labels"><li><span class="label progress">Preprint, not peer reviewed</span></li><li><span class="label">Individual, AI-assisted</span></li></ul>
+      <p>Four recognisers compared on recorded calls with 102 speakers. The primary system missed 24.0% of filled pauses from 62 second-language speakers and 24.3% from 25 speakers of UK, US, Irish and South African English. A study of recorded meetings by other researchers points the other way.</p>
+    </li>
+    <li>
+      <h3><a href="research-synthetic-respondents.html">Do AI-simulated respondents improve estimates from small surveys?</a></h3>
+      <p class="meta">Independent project on public survey data · December 2026</p>
+      <ul class="labels"><li><span class="label progress">Working paper, not peer reviewed</span></li><li><span class="label">Individual, AI-assisted</span></li></ul>
+      <p>A frozen test on ten held-out products. With 5, 10 or 20 real respondents, a simple statistical adjustment estimated purchase intent more accurately, on average over these products, than every estimate that used answers simulated by a large language model.</p>
     </li>
     <li>
       <h3><a href="research-graz.html">How international students use AI to write university emails</a></h3>
@@ -127,7 +139,8 @@
 <section id="publications" aria-labelledby="pub-title">
   <h2 id="pub-title">Publications</h2>
   <p class="prose">Khúc, T. A., <strong>Nguyễn, M. T.</strong>, Nguyễn, T. A., Lê, M. H., &amp; Nguyễn, T. H. (2022). Factors affecting cryptocurrency adoption in Vietnam [in Vietnamese]. National Economics University Press.</p>
-  <p class="prose">Ngô, T. T. M., <strong>Nguyễn, M. T.</strong>, Nguyễn, T. H., &amp; Lê, T. H. (2021). Research on factors affecting the intention to order food online of Vietnamese consumers in Hanoi [in Vietnamese]. <cite>Journal of Economics and Forecasting</cite>, No. 18 (772). <a href="publications.html">All publications</a></p>
+  <p class="prose">Ngô, T. T. M., <strong>Nguyễn, M. T.</strong>, Nguyễn, T. H., &amp; Lê, T. H. (2021). Factors affecting Vietnamese consumers' intention to order food online in Hanoi [in Vietnamese]. <cite>Journal of Economics and Forecasting</cite>, No. 18 (772), 133–137.</p>
+  <p class="prose"><a href="publications.html">All publications, with a preprint and a working paper in English</a></p>
   <p class="moved">Looking for a section of the earlier one-page site? <span id="dss"></span><a href="projects.html#dss">Decision-support project</a> · <span id="internship"></span><a href="research-taiwan.html">Internship</a> · <span id="projects"></span><a href="projects.html">Course projects</a></p>
 </section>
 
